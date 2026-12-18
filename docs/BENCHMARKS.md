@@ -8,6 +8,8 @@ The benchmark asks how many degree-zero Gaussians a device can load and draw at 
 | --- | --- | --- |
 | Quest 3 | 72 | Native multiview measurements below |
 | Quest Pro | 72 | Native multiview measurements at two resolutions below |
+| Galaxy S20 FE | 30 and 60 | Native Vulkan and [file playback](FILES.md) |
+| Galaxy S9 | 30 and 60 | Unmeasured |
 | Galaxy S8 | 30 and 60 | Unmeasured |
 | iPhone 11 | 30 and 60 | Unmeasured |
 | iPhone 14 | 30 and 60 | Safari WebGL 2 at 960 × 540 |
@@ -96,6 +98,17 @@ Setting Unity's `XRSettings.eyeTextureResolutionScale` to 0.75 gave **1440 × 12
 | Static | [Full size](devices/quest-pro-s75-static-72-30000-left.png) | [Full size](devices/quest-pro-s75-static-72-30000-right.png) |
 | Dynamic A | [Full size](devices/quest-pro-s75-dynamic-72-25000-left.png) | [Full size](devices/quest-pro-s75-dynamic-72-25000-right.png) |
 | Dynamic B | [Full size](devices/quest-pro-s75-dynamic-72-25000-b-left.png) | [Full size](devices/quest-pro-s75-dynamic-72-25000-b-right.png) |
+
+### Galaxy S20 FE on Android
+
+The SM-G780G ran Android 13 on an Adreno 650. The ARM64 Vulkan player used a single 2400 × 1080 view, CPU counting sort and the GPU view pass. As on iPhone, a passing probe needed a 15-second confirmation. See the [search and confirmation windows](devices/galaxy-s20-fe.csv) and [separate file tests](FILES.md).
+
+| Target | Static | Dynamic | First higher count that missed, static / dynamic |
+| --- | --- | --- | --- |
+| 60 FPS | [300,000 at 59.10](devices/galaxy-s20-fe-static-60-300000.png) | 250,000 at 59.03 · [A](devices/galaxy-s20-fe-dynamic-60-250000.png) / [B](devices/galaxy-s20-fe-dynamic-60-250000-b.png) | 350,000 / 300,000 |
+| 30 FPS | [1,000,000 at 29.53](devices/galaxy-s20-fe-static-30-1000000.png) | 300,000 at 29.52 · [A](devices/galaxy-s20-fe-dynamic-30-300000.png) / [B](devices/galaxy-s20-fe-dynamic-30-300000-b.png) | 1,200,000 / animation grid ended |
+
+Chrome 159 reported support for immersive VR and AR over a secure localhost connection. The Unity WebGL player loaded. Browser support alone does not verify an immersive frame rate.
 
 ### iPhone 14 in Safari
 

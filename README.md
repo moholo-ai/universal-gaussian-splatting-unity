@@ -30,13 +30,19 @@ We tested the Quick Start knot in Unity 6.3 with the free 1.0.0-pre.2 package. T
 | --- | ---: | --- | ---: | ---: |
 | Quest 3 · standalone Vulkan | 72 FPS | 2016 × 1760 per eye | 210,000 · 71.35 | 190,000 · 70.92 |
 | Quest Pro · standalone Vulkan | 72 FPS | 1440 × 1200 per eye | 30,000 · 71.63 | 25,000 · 71.82 |
+| Galaxy S20 FE · Android Vulkan | 60 FPS | 2400 × 1080 | 300,000 · 59.10 | 250,000 · 59.03 |
+| Galaxy S20 FE · Android Vulkan | 30 FPS | 2400 × 1080 | 1,000,000 · 29.53 | 300,000 · 29.52 |
 | iPhone 14 · Safari WebGL 2 | 60 FPS | 960 × 540 | 500,000 · 59.62 | 150,000 · 59.95 |
 | iPhone 14 · Safari WebGL 2 | 30 FPS | 960 × 540 | 500,000 · 29.98 | 300,000 · 29.82 |
 
-These are the largest counts that passed a short test on each grid, with 2% timing tolerance. The Quest tests used two eyes and three six-second windows. The phone drew one view for 15 seconds. Screen coverage, overlap, lighting and session length all affect performance.
+These are the largest counts that passed a short test on each grid, with 2% timing tolerance. The Quest tests used two eyes and three six-second windows. Each phone drew one view for 15 seconds. Screen coverage, overlap, lighting and session length all affect performance.
 
 - **Quest Pro** used 75% render scale. At the default 1920 × 1584 per eye, none of the counts tested met the target.
 - **iPhone 14** reached the initial static test ceiling at both targets. The follow-up had missing timing records and variable results. It confirmed 225,000 at 59.89 FPS and missed the 30 FPS cutoff at 500,000. Treat 500,000 as a best observed result. Native iOS and immersive WebXR performance remain unverified.
+
+### When playback includes file reads
+
+With a new file per frame, Quest Pro passed at 25,000 Gaussians for both PLY and SPLAT at 72 Hz. The Galaxy S20 FE passed at 60,000 for those sequences at 30 FPS and 10,000 at 60 FPS. The [file benchmarks](docs/FILES.md) include SPZ, SPLATV, read and decode times, first submission, frame timing and captures. These short tests used a separate count grid.
 
 ### On-device captures
 
@@ -44,6 +50,8 @@ These are the largest counts that passed a short test on each grid, with 2% timi
 | --- | --- | --- | --- |
 | Quest 3 | ![210,000 static](docs/devices/quest-3-fine-static-72-210000-right.png) | ![190,000 dynamic A](docs/devices/quest-3-fine-dynamic-72-190000-right.png) | ![190,000 dynamic B](docs/devices/quest-3-fine-dynamic-72-190000-b-right.png) |
 | Quest Pro | ![30,000 static](docs/devices/quest-pro-s75-static-72-30000-right.png) | ![25,000 dynamic A](docs/devices/quest-pro-s75-dynamic-72-25000-right.png) | ![25,000 dynamic B](docs/devices/quest-pro-s75-dynamic-72-25000-b-right.png) |
+| Galaxy S20 FE · 60 FPS target | ![300,000 static](docs/devices/galaxy-s20-fe-static-60-300000.png) | ![250,000 dynamic A](docs/devices/galaxy-s20-fe-dynamic-60-250000.png) | ![250,000 dynamic B](docs/devices/galaxy-s20-fe-dynamic-60-250000-b.png) |
+| Galaxy S20 FE · 30 FPS target | ![1 million static](docs/devices/galaxy-s20-fe-static-30-1000000.png) | ![300,000 dynamic A](docs/devices/galaxy-s20-fe-dynamic-30-300000.png) | ![300,000 dynamic B](docs/devices/galaxy-s20-fe-dynamic-30-300000-b.png) |
 | iPhone 14 · 60 FPS target | ![500,000 static](docs/devices/iphone-14-safari-static-60-500000.png) | ![150,000 dynamic A](docs/devices/iphone-14-safari-dynamic-60-150000.png) | ![150,000 dynamic B](docs/devices/iphone-14-safari-dynamic-60-150000-b.png) |
 | iPhone 14 · 30 FPS target | ![500,000 static](docs/devices/iphone-14-safari-static-30-500000.png) | ![300,000 dynamic A](docs/devices/iphone-14-safari-dynamic-30-300000.png) | ![300,000 dynamic B](docs/devices/iphone-14-safari-dynamic-30-300000-b.png) |
 
