@@ -108,7 +108,7 @@ The SM-G780G ran Android 13 on an Adreno 650. The ARM64 Vulkan player used a sin
 | 60 FPS | [300,000 at 59.10](devices/galaxy-s20-fe-static-60-300000.png) | 250,000 at 59.03 · [A](devices/galaxy-s20-fe-dynamic-60-250000.png) / [B](devices/galaxy-s20-fe-dynamic-60-250000-b.png) | 350,000 / 300,000 |
 | 30 FPS | [1,000,000 at 29.53](devices/galaxy-s20-fe-static-30-1000000.png) | 300,000 at 29.52 · [A](devices/galaxy-s20-fe-dynamic-30-300000.png) / [B](devices/galaxy-s20-fe-dynamic-30-300000-b.png) | 1,200,000 / animation grid ended |
 
-Chrome 159 reported support for immersive VR and AR over a secure localhost connection. The Unity WebGL player loaded. Browser support alone does not verify an immersive frame rate.
+Chrome 159 reported support for immersive VR and AR over a secure localhost connection. The Unity WebGL player loaded, then the immersive request timed out at a camera permission prompt. The Quest Pro browser also returned no immersive measurements.
 
 ### iPhone 14 in Safari
 

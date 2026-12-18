@@ -44,6 +44,10 @@ These are the largest counts that passed a short test on each grid, with 2% timi
 
 With a new file per frame, Quest Pro passed at 25,000 Gaussians for both PLY and SPLAT at 72 Hz. The Galaxy S20 FE passed at 60,000 for those sequences at 30 FPS and 10,000 at 60 FPS. The [file benchmarks](docs/FILES.md) include SPZ, SPLATV, read and decode times, first submission, frame timing and captures. These short tests used a separate count grid.
 
+### Desktop comparison
+
+At one million static Gaussians with an orbiting camera, Universal Gaussian Splatting measured **1,190 FPS**, Aras P.’s UnityGaussianSplatting **827 FPS** and Keijiro’s SplatVFX **534 FPS**. These are uncapped Unity application rates on an RTX 4090 rendering the knot into a 1920 × 1080 target in URP. Aras’s renderer opened the same PLY faster. [See the captures, load times and all 54 timing windows](docs/COMPARISON.md).
+
 ### On-device captures
 
 | Device | Static | Dynamic · pose A | Dynamic · pose B |
