@@ -1,0 +1,51 @@
+{
+  "name": "co.moholo.universalgaussiansplatting",
+  "version": "1.0.0-pre.1",
+  "displayName": "Moholo Universal Splatting",
+  "description": "Import, view and play 3D Gaussian splats in Unity 6. Supports PLY, SPLAT, KSPLAT, SPZ, SOG, glTF, OpenUSD and sequences. Includes a Quick Start prefab and a custom loader example. Free for personal and commercial projects under the MIT License.",
+  "unity": "6000.0",
+  "unityRelease": "0f1",
+  "license": "MIT",
+  "licensesUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.1/LICENSE",
+  "author": {
+    "name": "Moholo Inc.",
+    "url": "https://moholo.co"
+  },
+  "keywords": [
+    "gaussian splatting",
+    "3dgs",
+    "splat",
+    "point cloud",
+    "ply",
+    "spz",
+    "sog",
+    "gltf",
+    "usd",
+    "xr",
+    "webgl",
+    "urp"
+  ],
+  "dependencies": {
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Quick Start",
+      "description": "Drag the knot prefab into a scene with a camera and press Play.",
+      "path": "Samples~/QuickStart"
+    },
+    {
+      "displayName": "Custom Format Module",
+      "description": "A complete format module in one file to copy and adapt: loader, registration, static and animated source.",
+      "path": "Samples~/CustomFormat"
+    }
+  ],
+  "documentationUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.1/Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md",
+  "changelogUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.1/CHANGELOG.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/moholo-ai/universal-gaussian-splatting-unity.git",
+    "directory": "Unity/co.moholo.universalgaussiansplatting"
+  }
+}

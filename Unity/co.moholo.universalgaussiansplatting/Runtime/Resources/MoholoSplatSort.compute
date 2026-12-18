@@ -1,0 +1,466 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Moholo Inc.
+//
+// GPU depth sorts for the splat renderer. Both produce the same thing as the CPU sort: the
+// gaussian indices ordered far to near by a 16-bit quantised view depth, written to the order
+// texture the splat pass reads.
+//
+//  Radix:   least-significant-digit radix sort, 8 bits per pass, 2 passes. The data is cut into
+//           blocks; each block is counted and scattered by one thread walking it in order, so the
+//           sort is stable and needs no wave / subgroup intrinsics (it runs on every compute-capable API).
+//  Bitonic: the classic sorting network, one dispatch per step, in place. Not stable by itself,
+//           so the gaussian index breaks ties and the result is deterministic.
+#pragma kernel Keys
+#pragma kernel Histogram
+#pragma kernel HistogramClear
+#pragma kernel TileHistogram
+#pragma kernel TileScatter
+#pragma kernel TileScatterSplit
+#pragma kernel Scan
+#pragma kernel ScanBlockGroups
+#pragma kernel DigitPrefix
+#pragma kernel SortArgs
+#pragma kernel Scatter
+#pragma kernel Bitonic
+#pragma kernel WriteOrder
+#pragma kernel CountClear
+#pragma kernel Count
+#pragma kernel ScanLocal
+#pragma kernel ScanGroups
+#pragma kernel CountScatter
+
+uint _Block;        // gaussians per block of the radix passes (a thread walks one block in order)
+
+Texture2D<float4> _Positions;
+RWStructuredBuffer<uint> _KeysA;
+RWStructuredBuffer<uint> _ValsA;
+RWStructuredBuffer<uint> _KeysB;
+RWStructuredBuffer<uint> _ValsB;
+RWStructuredBuffer<uint> _BlockHist;
+RWStructuredBuffer<uint> _DigitTotals;
+RWStructuredBuffer<uint> _GroupSums;   // per (group of blocks, digit): keys of that digit in the groups before
+#define SCAN_GROUP 64u
+RWTexture2D<float> _OrderOut;
+
+uint _Count;        // gaussians
+uint _Padded;       // element count the sort runs over (a power of two for bitonic)
+uint _DataWidth;
+uint _NumBlocks;
+uint _NumGroups;    // groups of SCAN_GROUP blocks
+uint _Shift;
+// Cluster culling decides on the GPU how many key slots there are (word 4 of _SortCount). The tiled radix passes then
+// run in two modes, every dispatch sized for the largest count (spare workgroups return at once):
+//   1 = first pass over the key slots of the listed clusters: slots holding the culled key 0xFFFFFFFF are dropped, so
+//       the output holds only kept gaussians, in a deterministic order; DigitPrefix writes their number to word 5;
+//   2 = second pass over those (word 5).
+// read-only where it is read (a read-write buffer would make the count "varying" and the barriers after it illegal),
+// read-write only in DigitPrefix; both are the same buffer
+StructuredBuffer<uint> _SortCount;
+RWStructuredBuffer<uint> _SortCountOut;
+uint _CountFromBuffer;
+uint SortCount() { return _CountFromBuffer == 1u ? _SortCount[4] : _CountFromBuffer == 2u ? _SortCount[5] : _Count; }
+uint SortBlocks() { return _CountFromBuffer != 0u ? (SortCount() + 2047u) / 2048u : _NumBlocks; }   // tiles of 2048 (TILE)
+uint SortGroups() { return _CountFromBuffer != 0u ? (SortBlocks() + SCAN_GROUP - 1u) / SCAN_GROUP : _NumGroups; }
+// The first pass of cluster mode does not read values: key slot i belongs to gaussian (first of listed cluster i / 256) + i % 256.
+StructuredBuffer<uint> _SortClusterList;
+uint ValueAt(uint i) { return _CountFromBuffer == 1u ? _SortClusterList[i >> 8] + (i & 255u) : _ValsA[i]; }
+bool KeyKept(uint i, uint count, uint key) { return i < count && (_CountFromBuffer != 1u || key != 0xFFFFFFFFu); }
+uint _StageSize;    // bitonic: k
+uint _StepSize;     // bitonic: j
+float4 _Axis;       // depth = dot(position, xyz) + w, larger = farther
+// Sort key of a depth (distance in front of the camera): 0 = farthest. Keys are spaced by relative depth - the bit
+// pattern of a positive float grows with its value and is nearly logarithmic - so a subject near the camera keeps fine
+// steps in a scene with a far background. Same mapping as the CPU sort (DepthSorter.DepthKeys).
+uint _KeyNearBits;  // bit pattern of the nearest depth with its own key
+float _KeyScale;    // keys per unit of bit pattern
+uint _KeyTop;       // largest key
+// (one return at the end: some shader compilers warn about early returns)
+uint DepthKey(float depth)
+{
+    uint key = 0u;   // not a number: key 0, as in the CPU sort
+    if (depth <= 0.0) key = _KeyTop;
+    else if (depth > 0.0)
+    {
+        uint b = asuint(depth);
+        if (b <= _KeyNearBits) key = _KeyTop;
+        else
+        {
+            float k = (float)(b - _KeyNearBits) * _KeyScale;
+            uint q = k >= (float)_KeyTop ? _KeyTop : (uint)k;
+            key = _KeyTop - q;
+        }
+    }
+    return key;
+}
+
+[numthreads(256, 1, 1)]
+void Keys(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    if (i >= _Padded) return;
+    if (i >= _Count)
+    {
+        _KeysA[i] = 0xFFFFFFFFu; // padding sorts behind everything
+        _ValsA[i] = i;
+        return;
+    }
+    float3 p = _Positions.Load(int3(i % _DataWidth, i / _DataWidth, 0)).xyz;
+    _KeysA[i] = DepthKey(dot(p, _Axis.xyz) + _Axis.w);
+    _ValsA[i] = i;
+}
+
+// Radix pass, step 1: one thread per block counts its keys by digit into the block's own row of the table.
+[numthreads(64, 1, 1)]
+void Histogram(uint3 id : SV_DispatchThreadID)
+{
+    uint block = id.x;
+    if (block >= _NumBlocks) return;
+    uint row = block * 256u;
+    uint start = block * _Block, end = min(start + _Block, _Count);
+    for (uint i = start; i < end; i++) _BlockHist[row + ((_KeysA[i] >> _Shift) & 255u)]++;
+}
+
+// The tables are cleared by their own kernel, one thread per entry: inside Histogram the 256 writes would be the
+// longest part of a small block's walk.
+[numthreads(256, 1, 1)]
+void HistogramClear(uint3 id : SV_DispatchThreadID)
+{
+    _BlockHist[id.y * 256u + id.x] = 0u;
+}
+
+// Step 2: a digit's column becomes an exclusive running sum over the blocks, in two levels so that no thread walks
+// more than a group of blocks (one thread walking every block was most of the cost of a sort). First each
+// (digit, group of blocks) sums inside its group ...
+[numthreads(256, 1, 1)]
+void Scan(uint3 id : SV_DispatchThreadID)
+{
+    uint d = id.x, g = id.y;
+    if (g >= SortGroups()) return;
+    uint sum = 0u;
+    uint b0 = g * SCAN_GROUP, b1 = min(b0 + SCAN_GROUP, SortBlocks());
+    for (uint b = b0; b < b1; b++)
+    {
+        uint t = _BlockHist[b * 256u + d];
+        _BlockHist[b * 256u + d] = sum;
+        sum += t;
+    }
+    _GroupSums[g * 256u + d] = sum;
+}
+
+// ... then each digit runs over the group sums; a block's cursor is its group's base plus its place in the group.
+[numthreads(256, 1, 1)]
+void ScanBlockGroups(uint3 id : SV_DispatchThreadID)
+{
+    uint d = id.x;
+    uint sum = 0u;
+    uint groups = SortGroups();
+    for (uint g = 0u; g < groups; g++)
+    {
+        uint t = _GroupSums[g * 256u + d];
+        _GroupSums[g * 256u + d] = sum;
+        sum += t;
+    }
+    _DigitTotals[d] = sum;
+}
+
+// Step 3: digit totals become the first output slot of each digit (one workgroup, a scan over the 256 digits in shared memory).
+groupshared uint g_digits[256];
+[numthreads(256, 1, 1)]
+void DigitPrefix(uint3 id : SV_GroupThreadID)
+{
+    uint d = id.x;
+    uint own = _DigitTotals[d];
+    g_digits[d] = own;
+    GroupMemoryBarrierWithGroupSync();
+    for (uint off = 1u; off < 256u; off <<= 1)
+    {
+        uint add = d >= off ? g_digits[d - off] : 0u;
+        GroupMemoryBarrierWithGroupSync();
+        g_digits[d] += add;
+        GroupMemoryBarrierWithGroupSync();
+    }
+    uint inclusive = g_digits[d];
+    _DigitTotals[d] = inclusive - own;
+    // kept gaussians: the count of the next pass and of the draw
+    if (d == 255u && _CountFromBuffer == 1u) _SortCountOut[5] = inclusive;
+}
+
+// Cluster mode: indirect arguments of one pass, sized for this pass's count (a camera that sees little sorts little):
+// words 0-2 the tile passes (tiles in rows of 65535), words 3-5 the scan over groups of tiles.
+RWStructuredBuffer<uint> _SortArgsOut;
+[numthreads(1, 1, 1)]
+void SortArgs(uint3 id : SV_DispatchThreadID)
+{
+    uint count = _CountFromBuffer == 1u ? _SortCount[4] : _SortCount[5];
+    uint tiles = (count + 2047u) / 2048u;
+    uint gx = max(min(tiles, 65535u), 1u);
+    _SortArgsOut[0] = tiles > 0u ? gx : 0u; _SortArgsOut[1] = (tiles + gx - 1u) / gx; _SortArgsOut[2] = 1u;
+    _SortArgsOut[3] = 1u; _SortArgsOut[4] = (tiles + SCAN_GROUP - 1u) / SCAN_GROUP; _SortArgsOut[5] = 1u;
+}
+
+// Step 4: one thread per block moves its keys in order; the block's row of the table is its set of write cursors.
+[numthreads(64, 1, 1)]
+void Scatter(uint3 id : SV_DispatchThreadID)
+{
+    uint block = id.x;
+    if (block >= _NumBlocks) return;
+    uint row = block * 256u;
+    uint start = block * _Block, end = min(start + _Block, _Count);
+    for (uint i = start; i < end; i++)
+    {
+        uint key = _KeysA[i];
+        uint digit = (key >> _Shift) & 255u;
+        uint within = _BlockHist[row + digit];
+        _BlockHist[row + digit] = within + 1u;
+        uint dst = _DigitTotals[digit] + _GroupSums[(block / SCAN_GROUP) * 256u + digit] + within;
+        _KeysB[dst] = key;
+        _ValsB[dst] = _ValsA[i];
+    }
+}
+
+// Tiled radix pass: a workgroup of 256 threads owns a tile of TILE keys. Counting and scattering are done by the whole
+// workgroup in shared memory, so the work is spread over every thread instead of one thread per block. The tile is
+// sorted locally by (digit, position) before it is written, which keeps the pass stable (needed across the two passes)
+// and makes the writes of one digit contiguous.
+#define TILE 2048u
+#define TILE_THREADS 256u
+groupshared uint g_hist[256];
+groupshared uint g_first[256];
+groupshared uint g_sort[TILE];   // (digit << 16) | position in the tile; digit 256 = past the end of the data
+groupshared uint g_key[TILE];
+groupshared uint g_val[TILE];
+
+[numthreads(256, 1, 1)]
+void TileHistogram(uint3 gid : SV_GroupID, uint gi : SV_GroupIndex)
+{
+    uint tile = gid.y * 65535u + gid.x;
+    uint count = SortCount();
+    if (tile >= SortBlocks()) return;
+    g_hist[gi] = 0u;
+    GroupMemoryBarrierWithGroupSync();
+    uint start = tile * TILE;
+    for (uint k = 0u; k < TILE / TILE_THREADS; k++)
+    {
+        uint i = start + k * TILE_THREADS + gi;
+        uint key = i < count ? _KeysA[i] : 0xFFFFFFFFu;
+        if (KeyKept(i, count, key)) InterlockedAdd(g_hist[(key >> _Shift) & 255u], 1u);
+    }
+    GroupMemoryBarrierWithGroupSync();
+    _BlockHist[tile * 256u + gi] = g_hist[gi];
+}
+
+[numthreads(256, 1, 1)]
+void TileScatter(uint3 gid : SV_GroupID, uint gi : SV_GroupIndex)
+{
+    uint tile = gid.y * 65535u + gid.x;
+    uint count = SortCount();
+    if (tile >= SortBlocks()) return;
+    uint start = tile * TILE;
+    uint k;
+    for (k = 0u; k < TILE / TILE_THREADS; k++)
+    {
+        uint p = k * TILE_THREADS + gi, i = start + p;
+        uint key = i < count ? _KeysA[i] : 0xFFFFFFFFu;
+        bool kept = KeyKept(i, count, key);
+        g_key[p] = key; g_val[p] = kept ? ValueAt(i) : 0u;
+        g_sort[p] = ((kept ? ((key >> _Shift) & 255u) : 256u) << 16) | p;
+    }
+    g_first[gi] = 0xFFFFFFFFu;
+    GroupMemoryBarrierWithGroupSync();
+    // local bitonic sort of the tile by (digit, position): stable by construction
+    for (uint size = 2u; size <= TILE; size <<= 1)
+        for (uint stride = size >> 1; stride > 0u; stride >>= 1)
+        {
+            for (k = 0u; k < TILE / 2u / TILE_THREADS; k++)
+            {
+                uint t = k * TILE_THREADS + gi;                      // one comparison per (thread, k)
+                uint lo = ((t / stride) * stride * 2u) + (t % stride), hi = lo + stride;
+                bool up = (lo & size) == 0u;
+                uint a = g_sort[lo], b = g_sort[hi];
+                if ((a > b) == up) { g_sort[lo] = b; g_sort[hi] = a; }
+            }
+            GroupMemoryBarrierWithGroupSync();
+        }
+    // first position of each digit in the sorted tile
+    for (k = 0u; k < TILE / TILE_THREADS; k++)
+    {
+        uint p = k * TILE_THREADS + gi, d = g_sort[p] >> 16;
+        if (d < 256u && (p == 0u || (g_sort[p - 1u] >> 16) != d)) g_first[d] = p;
+    }
+    GroupMemoryBarrierWithGroupSync();
+    uint group = tile / SCAN_GROUP;
+    for (k = 0u; k < TILE / TILE_THREADS; k++)
+    {
+        uint p = k * TILE_THREADS + gi, e = g_sort[p], d = e >> 16;
+        if (d >= 256u) continue;
+        uint src = e & 0xFFFFu;
+        uint dst = _DigitTotals[d] + _GroupSums[group * 256u + d] + _BlockHist[tile * 256u + d] + (p - g_first[d]);
+        _KeysB[dst] = g_key[src];
+        _ValsB[dst] = g_val[src];
+    }
+}
+
+// The same pass with a cheaper local ranking: instead of a bitonic sort of the whole tile (66 steps), the tile is ranked
+// stably by its digit in two rounds of four bits. Every thread owns 8 consecutive positions; per round it counts its
+// entries per bucket, one exclusive scan over (bucket, thread) gives each thread its write cursors, and the entries
+// move in order. Only (digit, position) pairs move; keys and values are read again from global memory (just read, so
+// from the cache) when they are written out. Same output as TileScatter.
+#define SPLIT_BUCKETS 17u   // second round: digit >> 4, and 16 = past the end of the data
+groupshared uint g_cnt[SPLIT_BUCKETS * TILE_THREADS];
+groupshared uint g_tot[2 * TILE_THREADS];
+
+[numthreads(256, 1, 1)]
+void TileScatterSplit(uint3 gid : SV_GroupID, uint gi : SV_GroupIndex)
+{
+    uint tile = gid.y * 65535u + gid.x;
+    uint count = SortCount();
+    if (tile >= SortBlocks()) return;
+    uint start = tile * TILE;
+    uint k, j;
+    for (k = 0u; k < TILE / TILE_THREADS; k++)
+    {
+        uint p = k * TILE_THREADS + gi, i = start + p;
+        uint key = i < count ? _KeysA[i] : 0xFFFFFFFFu;
+        g_sort[p] = ((KeyKept(i, count, key) ? ((key >> _Shift) & 255u) : 256u) << 11) | p;
+    }
+    GroupMemoryBarrierWithGroupSync();
+    uint e[8];
+    for (uint round = 0u; round < 2u; round++)
+    {
+        for (j = 0u; j < 8u; j++) e[j] = g_sort[gi * 8u + j];
+        for (j = 0u; j < SPLIT_BUCKETS; j++) g_cnt[j * TILE_THREADS + gi] = 0u;
+        GroupMemoryBarrierWithGroupSync();   // every thread has read its entries; the counters are clear
+        for (j = 0u; j < 8u; j++)
+        {
+            uint d = e[j] >> 11;
+            uint b = round == 0u ? (d & 15u) : (d >> 4);
+            g_cnt[b * TILE_THREADS + gi] += 1u;
+        }
+        GroupMemoryBarrierWithGroupSync();
+        // exclusive scan over the counters in (bucket, thread) order: thread gi takes a run of SPLIT_BUCKETS of them
+        uint base = gi * SPLIT_BUCKETS, sum = 0u;
+        for (j = 0u; j < SPLIT_BUCKETS; j++) sum += g_cnt[base + j];
+        g_tot[gi] = sum;
+        GroupMemoryBarrierWithGroupSync();
+        uint src = 0u;
+        for (uint off = 1u; off < TILE_THREADS; off <<= 1)
+        {
+            uint v = g_tot[src * TILE_THREADS + gi];
+            if (gi >= off) v += g_tot[src * TILE_THREADS + gi - off];
+            g_tot[(1u - src) * TILE_THREADS + gi] = v;
+            src = 1u - src;
+            GroupMemoryBarrierWithGroupSync();
+        }
+        uint run = g_tot[src * TILE_THREADS + gi] - sum;   // inclusive -> exclusive
+        for (j = 0u; j < SPLIT_BUCKETS; j++) { uint c = g_cnt[base + j]; g_cnt[base + j] = run; run += c; }
+        GroupMemoryBarrierWithGroupSync();
+        for (j = 0u; j < 8u; j++)
+        {
+            uint d = e[j] >> 11;
+            uint b = round == 0u ? (d & 15u) : (d >> 4);
+            uint at = g_cnt[b * TILE_THREADS + gi];
+            g_cnt[b * TILE_THREADS + gi] = at + 1u;
+            g_sort[at] = e[j];
+        }
+        GroupMemoryBarrierWithGroupSync();
+    }
+    // first position of each digit in the ranked tile
+    g_first[gi] = 0xFFFFFFFFu;
+    GroupMemoryBarrierWithGroupSync();
+    for (k = 0u; k < TILE / TILE_THREADS; k++)
+    {
+        uint p = k * TILE_THREADS + gi, d = g_sort[p] >> 11;
+        if (d < 256u && (p == 0u || (g_sort[p - 1u] >> 11) != d)) g_first[d] = p;
+    }
+    GroupMemoryBarrierWithGroupSync();
+    uint group = tile / SCAN_GROUP;
+    for (k = 0u; k < TILE / TILE_THREADS; k++)
+    {
+        uint p = k * TILE_THREADS + gi, v = g_sort[p], d = v >> 11;
+        if (d >= 256u) continue;
+        uint i = start + (v & 2047u);
+        uint dst = _DigitTotals[d] + _GroupSums[group * 256u + d] + _BlockHist[tile * 256u + d] + (p - g_first[d]);
+        _KeysB[dst] = _KeysA[i];
+        _ValsB[dst] = ValueAt(i);
+    }
+}
+
+[numthreads(256, 1, 1)]
+void Bitonic(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.x;
+    uint l = i ^ _StepSize;
+    if (l <= i || l >= _Padded) return;
+    uint ki = _KeysA[i], kl = _KeysA[l], vi = _ValsA[i], vl = _ValsA[l];
+    bool greater = ki > kl || (ki == kl && vi > vl);
+    bool ascending = (i & _StageSize) == 0u;
+    if (greater == ascending)
+    {
+        _KeysA[i] = kl; _KeysA[l] = ki;
+        _ValsA[i] = vl; _ValsA[l] = vi;
+    }
+}
+
+//  Counting: one bin per 16-bit key. Counting and scattering are fully parallel (atomic adds); the prefix sum runs in two
+//           small levels. Five short dispatches. The order of gaussians that share a bin is not defined.
+RWStructuredBuffer<uint> _Bins;        // 65536 counters, then cursors
+RWStructuredBuffer<uint> _BinGroups;   // 256 group sums, then group bases
+
+[numthreads(256, 1, 1)]
+void CountClear(uint3 id : SV_DispatchThreadID)
+{
+    _Bins[id.x] = 0u;
+}
+
+[numthreads(256, 1, 1)]
+void Count(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= _Count) return;
+    InterlockedAdd(_Bins[min(_KeysA[id.x], 65535u)], 1u);
+}
+
+// one thread per group of 256 bins: exclusive running sum inside the group, and the group's total
+[numthreads(256, 1, 1)]
+void ScanLocal(uint3 id : SV_DispatchThreadID)
+{
+    uint base = id.x * 256u, sum = 0u;
+    for (uint b = 0u; b < 256u; b++)
+    {
+        uint t = _Bins[base + b];
+        _Bins[base + b] = sum;
+        sum += t;
+    }
+    _BinGroups[id.x] = sum;
+}
+
+[numthreads(1, 1, 1)]
+void ScanGroups(uint3 id : SV_DispatchThreadID)
+{
+    uint sum = 0u;
+    for (uint g = 0u; g < 256u; g++)
+    {
+        uint t = _BinGroups[g];
+        _BinGroups[g] = sum;
+        sum += t;
+    }
+}
+
+[numthreads(256, 1, 1)]
+void CountScatter(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= _Count) return;
+    uint key = min(_KeysA[id.x], 65535u);
+    uint within;
+    InterlockedAdd(_Bins[key], 1u, within);
+    uint dst = _BinGroups[key >> 8] + within;
+    _KeysB[dst] = key;
+    _ValsB[dst] = _ValsA[id.x];
+}
+
+[numthreads(8, 8, 1)]
+void WriteOrder(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.y * _DataWidth + id.x;
+    if (id.x >= _DataWidth || i >= _Count) return;
+    _OrderOut[id.xy] = (float)_ValsA[i];
+}

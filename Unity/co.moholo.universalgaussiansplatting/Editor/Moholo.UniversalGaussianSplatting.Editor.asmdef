@@ -1,0 +1,14 @@
+{
+    "name": "Moholo.UniversalGaussianSplatting.Editor",
+    "rootNamespace": "Moholo.UniversalGaussianSplatting.Editor",
+    "references": ["Moholo.UniversalGaussianSplatting"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

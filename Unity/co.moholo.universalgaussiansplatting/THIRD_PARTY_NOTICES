@@ -1,0 +1,11 @@
+Moholo Universal Splatting for Unity
+Copyright (c) 2026 Moholo Inc.
+
+The package uses Unity engine and editor APIs. Unity is distributed separately
+under its own terms. The package includes no third-party native libraries.
+Its managed readers implement public formats, including DEFLATE (RFC 1951),
+zlib (RFC 1950), gzip (RFC 1952), Zstandard (RFC 8878), LZ4 blocks, ZIP,
+JSON (RFC 8259), lossless WebP and OpenUSD layers.
+
+The Quick Start knot is generated procedurally by Moholo. The custom format
+sample uses a fictional format. Both are covered by the package license.

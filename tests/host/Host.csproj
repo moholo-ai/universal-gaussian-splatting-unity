@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Copyright (c) 2026 Moholo Inc. SPDX-License-Identifier: MIT -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>5</WarningLevel>
+    <RootNamespace>Moholo.UniversalGaussianSplatting.HostTests</RootNamespace>
+    <AssemblyName>splat-host-tests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Runtime/Core/**/*.cs" />
+    <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Runtime/Formats/**/*.cs" />
+    <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Samples~/CustomFormat/*.cs" />
+  </ItemGroup>
+</Project>
