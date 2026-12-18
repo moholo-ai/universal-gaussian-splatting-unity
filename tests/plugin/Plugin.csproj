@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Copyright (c) 2026 Moholo Inc. SPDX-License-Identifier: MIT -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Moholo.ExampleDots</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../core/Core.csproj" />
+    <Compile Include="../../Plugins/co.moholo.splats.example/Runtime/*.cs" />
+  </ItemGroup>
+</Project>

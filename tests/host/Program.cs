@@ -20,6 +20,7 @@ finally
     sandbox.Delete(true);
 }
 ExampleModuleTest.Run(400);
+PluginTests.Run();
 T.Run("Quick Start sample opens from disk and from imported bytes", () =>
 {
     const string path = "Unity/co.moholo.universalgaussiansplatting/Samples~/QuickStart/knot.splat";

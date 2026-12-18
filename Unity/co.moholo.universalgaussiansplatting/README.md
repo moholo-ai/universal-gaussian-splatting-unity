@@ -2,14 +2,14 @@
 
 Open a Gaussian capture, drop it into a Unity 6 scene and view it through your own camera. One component handles file loading, playback, masks and render settings. The package uses Unity APIs and ships without native libraries.
 
-**1.0.0-pre.1** · [User guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.1/Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.1) · [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.1/LICENSE)
+**1.0.0-pre.2** · [User guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.2) · [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/LICENSE)
 
 ## Install with Unity Package Manager
 
 In **Window → Package Manager**, select **+ → Install package from git URL**. Paste the following URL and click **Install**.
 
 ```text
-https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Unity/co.moholo.universalgaussiansplatting#v1.0.0-pre.1
+https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Unity/co.moholo.universalgaussiansplatting#v1.0.0-pre.2
 ```
 
 Without Git, download the **.tgz** from the release and choose **Install package from tarball**. Use one installation method per project.
@@ -51,8 +51,12 @@ public sealed class OpenCapture : MonoBehaviour
 }
 ```
 
-For a custom format, import **Custom Format Module** from Samples. It demonstrates detection, loader registration and frame access. See [contributing](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.1/CONTRIBUTING.md) for tests and issue reporting.
+## Add a plugin
+
+Install independent format plugins through Unity Package Manager. See the [plugin guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/docs/PLUGINS.md) for an animated example and a package generator.
+
+For a custom format, import **Custom Format Module** from Samples. It demonstrates detection, loader registration and frame access. See [contributing](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/CONTRIBUTING.md) for tests and issue reporting.
 
 ## License
 
-Use the plugin and samples in personal and commercial projects under the [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.1/LICENSE). Include the copyright and license notice when distributing copies or substantial portions of the software. Check the rights to any captures you import separately.
+Use the plugin and samples in personal and commercial projects under the [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/LICENSE). Include the copyright and license notice when distributing copies or substantial portions of the software. Check the rights to any captures you import separately.

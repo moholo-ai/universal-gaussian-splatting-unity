@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.0-pre.2] - 2026-12-18
+
+- Add plugin API 1, optional streaming URL handlers, shared asset import and plugin diagnostics.
+- Include registered formats in the file picker. Provide a separate animated plugin example and starter generator.
+
 ## [1.0.0-pre.1] - 2026-12-18
 
 First public Unity 6 preview. The source and samples are available under the MIT License.

@@ -2,7 +2,7 @@
 
 Open a Gaussian capture, drop it into a Unity 6 scene and view it through your own camera. One component handles file loading, playback, masks and render settings. The package uses Unity APIs and ships without native libraries.
 
-**1.0.0-pre.1** · [User guide](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.1) · [MIT License](LICENSE)
+**1.0.0-pre.2** · [User guide](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.2) · [MIT License](LICENSE)
 
 ![Reference rendering of the Quick Start sample, a trefoil knot made of 60,000 colored Gaussians](docs/knot.png)
 
@@ -11,7 +11,7 @@ Open a Gaussian capture, drop it into a Unity 6 scene and view it through your o
 In **Window → Package Manager**, select **+ → Install package from git URL**. Paste the following URL and click **Install**.
 
 ```text
-https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Unity/co.moholo.universalgaussiansplatting#v1.0.0-pre.1
+https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Unity/co.moholo.universalgaussiansplatting#v1.0.0-pre.2
 ```
 
 Without Git, download the **.tgz** from the release and choose **Install package from tarball**. Use one installation method per project.
@@ -52,6 +52,10 @@ public sealed class OpenCapture : MonoBehaviour
     }
 }
 ```
+
+## Add a plugin
+
+Install independent format plugins through Unity Package Manager. See the [plugin guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/docs/PLUGINS.md) for an animated example and a package generator.
 
 For a custom format, import **Custom Format Module** from Samples. It demonstrates detection, loader registration and frame access. See [contributing](CONTRIBUTING.md) for tests and issue reporting.
 

@@ -58,6 +58,14 @@ namespace Moholo.UniversalGaussianSplatting
         /// <summary>The opener for a URL, or null when the URL should simply be downloaded.</summary>
         public static Func<string, SplatLoadOptions, IGaussianSource> Find(string url)
         {
+            // Snapshot first. Third-party code must run outside the registry lock.
+            var plugins = SplatPlugins.Installed;
+            for (int i = plugins.Count - 1; i >= 0; --i)
+            {
+                if (!(plugins[i] is ISplatUrlPlugin plugin)) continue;
+                try { if (plugin.HandlesUrl(url)) return plugin.OpenUrl; }
+                catch (Exception) { continue; }
+            }
             // a module that has not announced itself yet (the order in which code starts is not fixed) is found here
             for (int pass = 0; pass < 2; pass++)
             {
@@ -152,12 +160,48 @@ namespace Moholo.UniversalGaussianSplatting
         public static void Register(ISplatLoader loader)
         {
             if (loader == null) throw new ArgumentNullException(nameof(loader));
+            if (loader is ISplatPlugin plugin) { SplatPlugins.Register(plugin); return; }
             lock (s_lock)
             {
                 for (int i = 0; i < s_loaders.Count; i++)
+                {
+                    if (s_loaders[i] is ISplatPlugin &&
+                        string.Equals(s_loaders[i].Name, loader.Name, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException("A plugin owns the format name " + loader.Name + ".");
                     if (s_loaders[i].Name == loader.Name) { s_loaders[i] = loader; return; }
+                }
                 s_loaders.Add(loader);
             }
+        }
+
+        internal static void RegisterPlugin(ISplatPlugin plugin)
+        {
+            EnsureBuiltIns();
+            lock (s_lock)
+            {
+                int replace = -1;
+                for (int i = 0; i < s_loaders.Count; ++i)
+                {
+                    var existing = s_loaders[i];
+                    if (existing is ISplatPlugin other && string.Equals(other.Id, plugin.Id, StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (existing.GetType() != plugin.GetType())
+                            throw new InvalidOperationException("Duplicate splat plugin ID " + plugin.Id + ".");
+                        replace = i;
+                    }
+                    else if (string.Equals(existing.Name, plugin.Name, StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidOperationException("Format name already registered: " + plugin.Name + ".");
+                }
+                if (replace >= 0) s_loaders[replace] = plugin;
+                else s_loaders.Add(plugin);
+            }
+        }
+
+        internal static bool RemovePlugin(string id)
+        {
+            lock (s_lock)
+                return s_loaders.RemoveAll(l => l is ISplatPlugin p &&
+                    string.Equals(p.Id, id, StringComparison.OrdinalIgnoreCase)) != 0;
         }
 
         public static IReadOnlyList<ISplatLoader> Loaders
@@ -184,17 +228,7 @@ namespace Moholo.UniversalGaussianSplatting
         {
             EnsureBuiltIns();
             int headLength = Math.Min(main != null ? main.Length : 0, 4096);
-            ISplatLoader best = null; int bestScore = 0;
-            ISplatLoader[] list;
-            lock (s_lock) list = s_loaders.ToArray();
-            foreach (var l in list)
-            {
-                int score;
-                try { score = l.Probe(main, headLength, fileName ?? ""); }
-                catch (Exception) { score = 0; }
-                if (score >= bestScore && score > 0) { best = l; bestScore = score; }
-            }
-            // nothing knows this data: a module may be loaded without having announced itself yet
+            ISplatLoader best = DetectOnce(main, headLength, fileName);
             if (best == null && DiscoverModules()) return DetectOnce(main, headLength, fileName);
             return best;
         }
@@ -209,7 +243,7 @@ namespace Moholo.UniversalGaussianSplatting
                 int score;
                 try { score = l.Probe(main, headLength, fileName ?? ""); }
                 catch (Exception) { score = 0; }
-                if (score >= bestScore && score > 0) { best = l; bestScore = score; }
+                if (score <= 100 && score >= bestScore && score > 0) { best = l; bestScore = score; }
             }
             return best;
         }
@@ -243,6 +277,9 @@ namespace Moholo.UniversalGaussianSplatting
                     try
                     {
                         if (t == null || !t.IsClass || t.IsAbstract || !typeof(ISplatLoader).IsAssignableFrom(t)) continue;
+                        // Versioned plugins register explicitly through Unity startup callbacks. Never
+                        // instantiate one by reflection, including after the owner unregisters it.
+                        if (typeof(ISplatPlugin).IsAssignableFrom(t)) continue;
                         bool have = false;
                         lock (s_lock) foreach (ISplatLoader l in s_loaders) if (l.GetType() == t) { have = true; break; }
                         if (have) continue;

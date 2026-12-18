@@ -10,8 +10,6 @@ namespace Moholo.UniversalGaussianSplatting.Editor
     [CustomEditor(typeof(UniversalGaussianSplatting))]
     public sealed class UniversalGaussianSplattingEditor : UnityEditor.Editor
     {
-        static readonly string[] FileExtensions = { "ply", "splat", "ksplat", "splatv", "spz", "sog", "glb", "gltf", "usd", "usda", "usdc", "usdz", "json" };
-
         public override bool RequiresConstantRepaint()
         {
             var p = (UniversalGaussianSplatting)target;
@@ -137,6 +135,9 @@ namespace Moholo.UniversalGaussianSplatting.Editor
             if (open)
             {
                 if (_rendererObject != null) RendererSections.Diagnostics(_rendererObject, renderer, bt);
+                G.InfoRow("Plugin API", SplatPlugins.ApiVersion.ToString());
+                foreach (var plugin in SplatPlugins.Installed)
+                    G.InfoRow(plugin.Name, plugin.Id + "  " + plugin.Version, string.Join(", ", plugin.Extensions));
                 if (player.Bytes > 0) G.InfoRow("Read", EditorUtility.FormatBytes(player.Bytes) + " in " + player.LoadMilliseconds.ToString("F0") + " ms");
                 GaussianSourceInfo info = player.Info;
                 if (info != null && info.IsAnimated) G.InfoRow("Frames Shown / Dropped", player.FramesShown.ToString("N0") + " / " + player.FramesDropped.ToString("N0"));
@@ -223,7 +224,7 @@ namespace Moholo.UniversalGaussianSplatting.Editor
                 EditorGUILayout.DelayedTextField(p, label); // applied on Enter / focus loss, not per keystroke
                 if (GUILayout.Button(new GUIContent("...", "Choose a splat file on disk (any supported format)."), EditorStyles.miniButton, GUILayout.Width(26f)))
                 {
-                    string path = EditorUtility.OpenFilePanelWithFilters("Choose a gaussian splat file", "", new[] { "Gaussian splats", string.Join(",", FileExtensions), "All files", "*" });
+                    string path = EditorUtility.OpenFilePanelWithFilters("Choose a gaussian splat file", "", new[] { "Gaussian splats", string.Join(",", SplatPlugins.FileExtensions()), "All files", "*" });
                     if (!string.IsNullOrEmpty(path))
                     {
                         p.stringValue = ToProjectFriendly(path);

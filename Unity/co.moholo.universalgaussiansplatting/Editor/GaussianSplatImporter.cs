@@ -21,7 +21,10 @@ namespace Moholo.UniversalGaussianSplatting.Editor
 #endif
     public sealed class GaussianSplatImporter : ScriptedImporter
     {
-        public override void OnImportAsset(AssetImportContext ctx)
+        public override void OnImportAsset(AssetImportContext ctx) => Import(ctx);
+
+        /// <summary>Shared import path for self-contained files claimed by a plugin's ScriptedImporter.</summary>
+        public static void Import(AssetImportContext ctx)
         {
             var asset = ScriptableObject.CreateInstance<GaussianSplatAsset>();
             string name = Path.GetFileName(ctx.assetPath);

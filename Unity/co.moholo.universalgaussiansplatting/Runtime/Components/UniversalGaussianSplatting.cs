@@ -579,7 +579,7 @@ namespace Moholo.UniversalGaussianSplatting
         IEnumerator Download(string url, int gen)
         {
             string name = url;
-            int q = name.IndexOf('?'); if (q >= 0) name = name.Substring(0, q);
+            int q = name.IndexOfAny(new[] { '?', '#' }); if (q >= 0) name = name.Substring(0, q);
             int slash = name.LastIndexOf('/'); if (slash >= 0) name = name.Substring(slash + 1);
 #if UNITY_WEBGL && !UNITY_EDITOR
             {

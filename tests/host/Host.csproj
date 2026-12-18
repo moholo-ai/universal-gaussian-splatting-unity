@@ -16,8 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="*.cs" />
-    <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Runtime/Core/**/*.cs" />
-    <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Runtime/Formats/**/*.cs" />
+    <ProjectReference Include="../plugin/Plugin.csproj" />
     <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Samples~/CustomFormat/*.cs" />
   </ItemGroup>
 </Project>

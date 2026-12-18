@@ -1,0 +1,5 @@
+{
+  "name": "Moholo.ExampleDots.Editor",
+  "references": ["Moholo.UniversalGaussianSplatting", "Moholo.UniversalGaussianSplatting.Editor", "Moholo.ExampleDots"],
+  "includePlatforms": ["Editor"]
+}

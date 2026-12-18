@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Copyright (c) 2026 Moholo Inc. SPDX-License-Identifier: MIT -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Moholo.UniversalGaussianSplatting</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Runtime/Core/**/*.cs" />
+    <Compile Include="../../Unity/co.moholo.universalgaussiansplatting/Runtime/Formats/**/*.cs" />
+    <InternalsVisibleTo Include="splat-host-tests" />
+  </ItemGroup>
+</Project>

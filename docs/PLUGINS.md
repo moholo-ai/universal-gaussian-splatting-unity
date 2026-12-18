@@ -1,0 +1,39 @@
+# Build a format plugin for Unity
+
+Plugin API 1 is included in the base package from 1.0.0-pre.2. A format plugin is a separate Unity Package Manager package. It can be public or private. The core has no dependency on the plugin.
+
+## Try the sample
+
+1. Install the [base package](../README.md) first. Keep it in the project's direct dependencies.
+2. Add the following Git URL in Package Manager, or install the separate example tarball from the same release.
+
+```text
+https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Plugins/co.moholo.splats.example#v1.0.0-pre.2
+```
+
+3. Create a plain text file called `Assets/demo.orbitdots` containing `ORBIT 512`. Drag the asset into a scene, put your camera at (0, 0, -5) facing positive Z and press Play. You should see a colored animated ring.
+4. Expand **Diagnostics** on the splat component to check the plugin ID and version. The file picker now lists the extension. Remove the example in Package Manager to uninstall it.
+
+## Create a package
+
+From a clone of this repository, run the following with Python 3.9 or newer. Use a package ID and extension you control. Keep your output outside this repository.
+
+```sh
+python3 tools/new_plugin.py com.example.clouds cloudpts ../my-plugins
+```
+
+This creates `../my-plugins/com.example.clouds` with its own manifest, assembly names, Unity GUIDs, importer and working animation. Install its package.json from disk, then try `CLOUDPTS 512` in a .cloudpts file. Replace the example parser and source with your own code. Preserve the MIT copyright and permission notice for any template code you retain.
+
+## Public API
+
+- Implement `ISplatPlugin` with a unique ID and format name, a package version, a literal API major of 1, and extensions such as `.cloudpts`. An empty extension array works for signature-only detection. Keep metadata immutable. The same ID and type can register repeatedly. Conflicting IDs, duplicate names and incompatible versions are rejected.
+- Call `SplatPlugins.Register` from editor and player initialization callbacks as shown in [DotsPlugin.cs](../Plugins/co.moholo.splats.example/Runtime/DotsPlugin.cs). The direct reference also makes registration visible to code stripping. For binary-only packages, preserve your startup entry point in the player build. Install only trusted Unity packages. Registration runs installed code and never downloads code.
+- `Probe` inspects up to the supplied length, at most 4096 bytes. Return 0 for unknown data, a lower score for an extension hint and 100 for a strong signature. The highest score wins and later registrations win ties. Validate input again in `Load`, including when a loader is forced by name.
+- `Load` receives `ISplatStorage` and `SplatLoadOptions`. Honor the count and SH limits. Return a new `IGaussianSource` per open. Set frame count and rate for animation. Implement `IFrameAddressable` only when independent frames can be decoded concurrently. Keep Unity object access on the main thread. Dispose resources when the player closes the source.
+- Use `ISplatFile` for disk paths, `ISplatStreamStorage` for seekable data and `ISplatStorage.Read` for relative companion files. Self-contained files can reuse [the example importer](../Plugins/co.moholo.splats.example/Editor/DotsImporter.cs). Unity requires a ScriptedImporter attribute for each extension in the Project window. Multi-file or very large sources should open through the component's Source path or URL.
+- HTTP(S) files download before normal detection by default. For streaming, implement `ISplatUrlPlugin` too. Match only your own URLs in `HandlesUrl`. It runs synchronously, so avoid I/O. `OpenUrl` receives the original URL and options on the load worker. Return false from `HandlesUrl` on targets without the threading or network support you require.
+- `SplatPlugins.Installed` returns a snapshot. `Unregister(id)` removes future opens including URL routes. Existing sources keep their lifetime. Unity assembly reload clears static registrations. Legacy `ISplatLoader` registrations still work.
+
+## Release independently
+
+Keep the core as a versioned dependency in the plugin manifest. Pin both packages in the project's manifest for Git or tarball installs, since Unity does not resolve arbitrary Git dependencies from a package's own manifest. Publish only the plugin package from its own repository or registry. Verify import, standalone player builds, startup with domain reload disabled, repeated opens, disposal and plugin removal on each supported target. No change to the core repository is required.

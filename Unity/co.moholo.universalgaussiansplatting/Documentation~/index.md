@@ -219,6 +219,8 @@ A sequence manifest:
 
 ## Adding a format
 
+Use [plugin API 1](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/docs/PLUGINS.md) for an independently installed package. The Diagnostics group lists registered plugins and API versions.
+
 Implement `ISplatLoader` (probe + load into a `GaussianFrame` in the common convention) and call
 `SplatLoaderRegistry.Register`. Animated or streamed sources implement `IGaussianSource`.
 `IGaussianDeformer` is the hook for modules that move gaussians between source and renderer.
