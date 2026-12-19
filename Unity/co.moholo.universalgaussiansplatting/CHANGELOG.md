@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add opt-in position streaming for animated sources with fixed attributes and a full-frame fallback.
+
 ## [1.0.0-pre.3] - 2026-12-18
 
 - Refresh the GPU view when a new animation frame reuses textures with a stationary camera.

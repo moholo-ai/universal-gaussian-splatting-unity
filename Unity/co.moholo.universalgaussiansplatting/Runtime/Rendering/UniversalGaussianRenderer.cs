@@ -415,6 +415,7 @@ namespace Moholo.UniversalGaussianSplatting
         public void Clear()
         {
             ReleaseCameras();
+            ReleasePositionStream();
             Release(_positions); Release(_scales); Release(_rotations); Release(_colors); ReleaseShPages();
             _positions = _scales = _rotations = _colors = _sh = null;
             if (_quadIndices != null) { _quadIndices.Dispose(); _quadIndices = null; }
@@ -504,6 +505,7 @@ namespace Moholo.UniversalGaussianSplatting
         public void SetData(SplatPacking p, GaussianFrame frame)
         {
             if (p == null || frame == null) { Clear(); return; }
+            ReleasePositionStream();
             int pages = p.ShDegree > 0 ? p.ShPageCount : 0;
             bool packed = PackedWanted;
             bool sameLayout = _dataReadable && _positions != null && _packedData == packed && _positions.width == p.Width && _positions.height == p.Height &&
@@ -843,7 +845,7 @@ namespace Moholo.UniversalGaussianSplatting
             var v = new GpuDepthSorter.ViewInputs
             {
                 DataVersion = _dataVersion,
-                Positions = _positions, Scales = _scales, Rotations = _rotations, Colors = _colors, Sh = _sh,
+                Positions = ActivePositions, Scales = _scales, Rotations = _rotations, Colors = _colors, Sh = _sh,
                 ShPages = _shPages, ShPageRows = _shPageRows,
                 Count = drawCount, DataWidth = dataWidth, MaxShDegree = degree,
                 G0 = g0, G1 = g1, G2 = g2, G3 = g3,
@@ -1014,7 +1016,7 @@ namespace Moholo.UniversalGaussianSplatting
             float mid = c.x * axis.x + c.y * axis.y + c.z * axis.z + axis.w;
             float half = Mathf.Abs(e.x * axis.x) + Mathf.Abs(e.y * axis.y) + Mathf.Abs(e.z * axis.z);
             var sw = System.Diagnostics.Stopwatch.StartNew();
-            _gpuSorter.Sort(_positions, _count, w, axis, mid - half, mid + half, st.GpuOrder, bitonic);
+            _gpuSorter.Sort(ActivePositions, _count, w, axis, mid - half, mid + half, st.GpuOrder, bitonic);
             LastSortMilliseconds = sw.Elapsed.TotalMilliseconds; // submission time only: the GPU runs the sort inside the frame
             st.SortedAxisGpu = axis; st.SortedEyeGpu = _eye; st.DataVersionGpu = _dataVersion; st.GpuHasOrder = true;
             SortCount++;

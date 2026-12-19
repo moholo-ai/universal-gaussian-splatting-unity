@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Moholo Inc.
+#pragma kernel ExpandPositions
+
+StructuredBuffer<float> _XYZ;
+RWTexture2D<float4> _OutputPositions;
+uint _PositionWidth, _PositionCount;
+
+[numthreads(16, 8, 1)]
+void ExpandPositions(uint3 id : SV_DispatchThreadID)
+{
+    uint i = id.y * _PositionWidth + id.x;
+    if (id.x >= _PositionWidth || i >= _PositionCount) return;
+    uint offset = i * 3;
+    _OutputPositions[id.xy] = float4(_XYZ[offset], _XYZ[offset + 1], _XYZ[offset + 2], 0);
+}

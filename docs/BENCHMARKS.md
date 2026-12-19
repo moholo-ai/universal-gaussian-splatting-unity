@@ -125,6 +125,19 @@ The Unity 6000.3.8f1 standalone player rendered to a 1920 × 1080 offscreen targ
 
 [Raw measurements](devices/rtx-4090.csv) · [File playback](FILES.md) · [Separate comparison in Vulkan](COMPARISON.md)
 
+### Position streaming on RTX 4090
+
+The same Unity 6000.3.8f1 development build ran the full-frame player and the [position-only source](PLUGINS.md#streaming-positions) at 1920 × 1080 on Direct3D 11. Each used the same 16 precomputed poses and the same camera. Every frame changed all Gaussian centers via the public player seek API. All other attributes stayed fixed. Timing includes GPU uploads, sorting and rendering. The [file tests](FILES.md) cover disk reads and decoding separately.
+
+| UGS source | Target | Highest confirmed | Next tested count that missed |
+| --- | ---: | ---: | ---: |
+| Full frame | 60 FPS | 1,650,000 | 1,700,000 |
+| Positions only | 60 FPS | 4,000,000 | 4,250,000 |
+
+At 4,000,000 Gaussians, the position stream submitted 903 frames in 15 seconds with zero late intervals. Full uploads submitted 400. Both paths produced identical RGB pixels for [pose A](devices/rtx-4090-positions-60-4000000.png) and [pose B](devices/rtx-4090-positions-60-4000000-b.png). The two poses differed visibly. The [raw trials](devices/rtx-4090-positions.csv) use `stream=True` for position streaming. The `decode` column records mean worker time in milliseconds for frame preparation.
+
+For this degree-zero scene the upload falls from 40 to 12 bytes per Gaussian after the first frame. UGS reuses immutable attributes and caches bounds for repeated position arrays. It expands XYZ on the GPU. Direct3D 11 rotates three upload buffers to avoid writing to an in-flight buffer. At 4,000,000 Gaussians those buffers and the extra float texture require about 208 MB in total. A stream with changing appearance or topology still needs full uploads.
+
 ### Galaxy S20 FE on Android
 
 The SM-G780G ran Android 13 on an Adreno 650. The ARM64 Vulkan player used a single 2400 × 1080 view, CPU counting sort and the GPU view pass. As on iPhone, a passing probe needed a 15-second confirmation. See the [search and confirmation windows](devices/galaxy-s20-fe.csv) and [separate file tests](FILES.md).

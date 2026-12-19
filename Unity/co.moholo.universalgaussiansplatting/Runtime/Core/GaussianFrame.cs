@@ -38,6 +38,28 @@ namespace Moholo.UniversalGaussianSplatting
         public byte[] ShDegrees;
 
         /// <summary>
+        /// Creates another pose sharing all attribute arrays except positions. For an IPositionOnlySource,
+        /// keep the returned frame and all shared arrays immutable for the lifetime of the source.
+        /// </summary>
+        public GaussianFrame WithPositions(float[] xyz)
+        {
+            if (xyz == null) throw new ArgumentNullException(nameof(xyz));
+            if (xyz.LongLength != 3L * Count) throw new ArgumentException("Expected three coordinates per Gaussian.", nameof(xyz));
+            var pose = (GaussianFrame)MemberwiseClone();
+            pose.Positions = xyz;
+            return pose;
+        }
+
+        internal bool SharesAttributes(GaussianFrame other)
+        {
+            return other != null && Count > 0 && Count == other.Count && ShDegree == other.ShDegree &&
+                ShDegrees == null && other.ShDegrees == null && Positions != null && Positions.LongLength == 3L * Count &&
+                ReferenceEquals(Scales, other.Scales) && ReferenceEquals(Rotations, other.Rotations) &&
+                ReferenceEquals(Opacities, other.Opacities) && ReferenceEquals(ShDc, other.ShDc) &&
+                ReferenceEquals(ShRest, other.ShRest);
+        }
+
+        /// <summary>
         /// Finds, per gaussian, the lowest SH degree that reproduces its colour: bands whose coefficients are all at most
         /// <paramref name="tolerance"/> in magnitude are dropped (0 = only bands that are exactly zero, which changes
         /// nothing in the image). Returns null when no gaussian can go below <see cref="ShDegree"/>.

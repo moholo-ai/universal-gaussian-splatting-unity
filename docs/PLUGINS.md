@@ -34,6 +34,43 @@ This creates `../my-plugins/com.example.clouds` with its own manifest, assembly 
 - HTTP(S) files download before normal detection by default. For streaming, implement `ISplatUrlPlugin` too. Match only your own URLs in `HandlesUrl`. It runs synchronously, so avoid I/O. `OpenUrl` receives the original URL and options on the load worker. Return false from `HandlesUrl` on targets without the threading or network support you require.
 - `SplatPlugins.Installed` returns a snapshot. `Unregister(id)` removes future opens including URL routes. Existing sources keep their lifetime. Unity assembly reload clears static registrations. Legacy `ISplatLoader` registrations still work.
 
+## Streaming positions
+
+The development branch supports `IPositionOnlySource` for animation with a fixed number and order of Gaussians. A source can keep scales, rotations, opacity and shading coefficients on the GPU while uploading new centers every frame. Use the development checkout for this API. The pre.3 download predates it.
+
+Keep **all arrays immutable** for the lifetime of the source. Each pose needs three floats per Gaussian, in source order. Reusing the same position array means reusing the same pose, including its bounds. The following example takes a decoded reference frame and an array of poses.
+
+```csharp
+using System;
+using Moholo.UniversalGaussianSplatting;
+
+public sealed class PositionClip : IPositionOnlySource
+{
+    readonly GaussianFrame basis;
+    readonly float[][] poses;
+    public GaussianSourceInfo Info { get; }
+
+    public PositionClip(GaussianFrame basis, float[][] poses, double fps)
+    {
+        if (basis == null || poses == null || poses.Length < 2 ||
+            !(fps > 0) || double.IsInfinity(fps)) throw new ArgumentException();
+        this.basis = basis;
+        this.poses = poses;
+        Info = new GaussianSourceInfo {
+            Format = "Position clip", FrameCount = poses.Length, FrameRate = fps,
+            MaxCount = basis.Count, ShDegree = basis.ShDegree
+        };
+    }
+
+    public GaussianFrame DecodeFrame(int index) => basis.WithPositions(poses[index]);
+    public GaussianFrame OpenFrame(double seconds) =>
+        DecodeFrame((int)Math.Min(poses.Length - 1, Math.Max(0, seconds * Info.FrameRate)));
+    public void Dispose() { }
+}
+```
+
+Open the clip with `player.Open(new PositionClip(basis, poses, 60))`. The player uploads the full first frame. It uses full uploads on devices without the required compute support, when attributes change array identity, when a deformer runs or a mask removes points, and for per-Gaussian SH degrees. For changing colors, rotations, opacity or topology, use a regular `IGaussianSource` with complete frames.
+
 ## Keep callbacks in stripped players
 
 A scene can use an imported asset without referencing the plugin assembly directly. Unity may then omit the assembly when building a player. The Editor will still recognize the file. The original 1.0.0-pre.2 example had this issue on WebGL.

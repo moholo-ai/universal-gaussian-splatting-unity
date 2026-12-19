@@ -62,6 +62,14 @@ Without Git, download the **.tgz** from the release and choose **Install package
 
 [WebXR data and passthrough recordings](docs/WEBXR.md)
 
+### UGS position streaming · development build
+
+| RTX 4090 · Direct3D 11 | Target | Resolution | Full frame | Positions only |
+| --- | ---: | ---: | ---: | ---: |
+| Animated Gaussians | 60 FPS | 1920 × 1080 | 1,650,000 | 4,000,000 |
+
+[Measurements and captures](docs/BENCHMARKS.md#position-streaming-on-rtx-4090) · [Source API](docs/PLUGINS.md#streaming-positions)
+
 ### Desktop comparison
 
 [60 FPS · 1920 × 1080 · URP](docs/COMPARISON.md#capacity-at-60-fps)

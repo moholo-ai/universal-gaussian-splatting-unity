@@ -46,7 +46,7 @@ namespace Moholo.UniversalGaussianSplatting
 
         int DataTexWidth { get { return _packedData ? _packedW : _positions.width; } }
         int DataTexHeight { get { return _packedData ? _packedH : _positions.height; } }
-        Texture DrawPositions { get { return _packedData ? (Texture)_packedA : _positions; } }
+        Texture DrawPositions { get { return _packedData ? (Texture)_packedA : ActivePositions; } }
         Texture DrawColors { get { return _packedData ? (Texture)_packedB : _colors; } }
         bool DataOnGpu { get { return _packedData ? _packedA != null : _positions != null; } }
 

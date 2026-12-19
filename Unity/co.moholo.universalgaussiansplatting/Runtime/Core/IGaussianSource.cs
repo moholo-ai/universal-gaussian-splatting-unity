@@ -55,6 +55,13 @@ namespace Moholo.UniversalGaussianSplatting
     }
 
     /// <summary>
+    /// Opt in to position streaming. OpenFrame(0) and DecodeFrame must keep the same count and
+    /// order and share immutable scales, rotations, opacity and colour arrays. Each pose supplies
+    /// an immutable positions array. Return complete frames so devices without compute can use normal playback.
+    /// </summary>
+    public interface IPositionOnlySource : IGaussianSource, IFrameAddressable { }
+
+    /// <summary>
     /// Optional capability of a still source: it writes its gaussians straight into the packed layout the renderer uploads,
     /// without building a <see cref="GaussianFrame"/> first. For a very large scene the frame (about 240 bytes per gaussian
     /// with full SH) would not fit in memory next to its packing. The result is the packing of OpenFrame(0).

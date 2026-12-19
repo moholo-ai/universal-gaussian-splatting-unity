@@ -47,3 +47,4 @@ RTX 3080,SplatVFX,Unity URP comparison,Direct3D 12,1920,1080,single,60,static,70
 Galaxy S26,UGS,Unity URP comparison,Vulkan,2340,1080,single,60,static,3250000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity
 Galaxy S26,Aras P.,Unity URP comparison,Vulkan,2340,1080,single,60,static,1500000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity
 Galaxy S26,SplatVFX,Unity URP comparison,Vulkan,2340,1080,single,60,static,500000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity
+RTX 4090,UGS,Unity Built-in position streaming,Direct3D 11,1920,1080,single,60,dynamic,4000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md#position-streaming-on-rtx-4090

@@ -188,6 +188,7 @@ namespace Moholo.UniversalGaussianSplatting
             if (_source != null) { try { _source.Dispose(); } catch (Exception) { } _source = null; }
             if (_work == null) ReleaseDownload(); // a decode still running reads it; the next open releases it
             if (_renderer != null) _renderer.Clear();
+            _positionBounds = null;
             _viewShown = null; _viewPackShown = null; _viewPackSpare = null; _viewWork = null;
             _shownFrame = -1; _time = 0; Bytes = 0; Error = ""; FramesShown = 0; FramesDropped = 0; _statDecoded = 0; _statDiscarded = 0; _statDecodeTicks = 0; _ahead.Clear();
             SetStatus(SplatPlayerStatus.Idle);
@@ -316,6 +317,7 @@ namespace Moholo.UniversalGaussianSplatting
             public IGaussianSource Source; public GaussianFrame Frame; public SplatPacking Packing; public double Ms;
             /// <summary>Version of the masks whose removed gaussians were dropped from this frame (0 = none dropped).</summary>
             public int MaskStamp;
+            public float[] PositionBounds;
         }
 
         Prepared PrepareFirstFrame(IGaussianSource src)
@@ -447,6 +449,8 @@ namespace Moholo.UniversalGaussianSplatting
             {
                 Renderer.SourceAntialiased = pr.Source.Info.Antialiased;
                 Renderer.SetData(pr.Packing, pr.Frame);
+                if (pr.Source is IPositionOnlySource && _deformer == null && !(pr.Source is IViewDependentSource))
+                    Renderer.EnablePositionStream(pr.Frame);
                 tu = SplatLoadProfile.Mark(SplatLoadProfile.Stage.Upload, tu);
             }
             catch (Exception e)
@@ -455,6 +459,8 @@ namespace Moholo.UniversalGaussianSplatting
                 Fail("Could not upload '" + source + "' to the GPU: " + e.Message);
                 return;
             }
+            _positionBounds = pr.Source is IPositionOnlySource
+                ? new System.Runtime.CompilerServices.ConditionalWeakTable<float[], float[]>() : null;
             _source = pr.Source; _shownFrame = 0; LoadMilliseconds = pr.Ms; Error = "";
             if (_download != null) _download.ReleaseIfCopied();
             // the packing is kept only where a later one may reuse its arrays (streamed scenes); a still scene's goes now
@@ -881,6 +887,8 @@ namespace Moholo.UniversalGaussianSplatting
         // packings whose arrays are free to be written again (their frame is no longer shown)
         readonly System.Collections.Concurrent.ConcurrentBag<SplatPacking> _packPool = new System.Collections.Concurrent.ConcurrentBag<SplatPacking>();
         SplatPacking _shownPacking;
+        // Keys are weak so a streamed sequence never has to retain old poses.
+        System.Runtime.CompilerServices.ConditionalWeakTable<float[], float[]> _positionBounds;
 
         [Tooltip("How many frames of an animated source are decoded ahead of the playhead in parallel (0 = automatic).")]
         [Range(0, 16)] public int readAhead = 0;
@@ -969,7 +977,19 @@ namespace Moholo.UniversalGaussianSplatting
                     int skipped = Distance(_shownFrame, best, info.FrameCount) - 1;
                     if (skipped > 0 && skipped < info.FrameCount / 2) FramesDropped += skipped;
                 }
-                try { Renderer.SetData(w.Result.Packing, w.Result.Frame); }
+                try
+                {
+                    Prepared ready = w.Result;
+                    if (ready.PositionBounds == null || !Renderer.TryUploadPositions(ready.Frame, ready.PositionBounds))
+                    {
+                        // A mask or layout change can invalidate a queued position-only frame.
+                        if (ready.Packing == null)
+                            ready.Packing = UniversalGaussianRenderer.Pack(ready.Frame, _maxTextureSize, _maxSh, null, false, null, _viewPassOk);
+                        Renderer.SetData(ready.Packing, ready.Frame);
+                        if (src is IPositionOnlySource && _deformer == null && ready.MaskStamp == 0 && !(src is IViewDependentSource))
+                            Renderer.EnablePositionStream(ready.Frame);
+                    }
+                }
                 catch (Exception e) { _ahead.Clear(); Fail("Could not show frame " + best + ": " + e.Message); return; }
                 // the upload copied the arrays: the packing shown before this one can be written again by a later frame
                 // (unless that frame is still cached for a short loop: then it is recycled when the cache lets go of it)
@@ -1001,6 +1021,8 @@ namespace Moholo.UniversalGaussianSplatting
             int maxTex = _maxTextureSize, maxSh = _maxSh; double rate = info.FrameRate; bool viewPassOk = _viewPassOk;
             var addressable = src as IFrameAddressable;
             var pool = _packPool;
+            GaussianFrame attributes = src is IPositionOnlySource ? Renderer.StreamAttributes : null;
+            var boundsCache = _positionBounds;
             int scheduleWindow = Math.Max(1, Math.Min(window, _aheadLimit));
             for (int k = 0; k < (playing ? scheduleWindow : 1); k++)
             {
@@ -1022,8 +1044,22 @@ namespace Moholo.UniversalGaussianSplatting
                     SplatMaskSet cm = _cpuMasks; GaussianFrame unmasked = g;
                     if (cm != null) g = cm.Filter(g, false);
                     bool dropped = !ReferenceEquals(g, unmasked);
-                    SplatPacking spare; pool.TryTake(out spare);
-                    SplatPacking packed = UniversalGaussianRenderer.Pack(g, maxTex, maxSh, spare, false, null, viewPassOk);
+                    SplatPacking packed = null;
+                    float[] bounds = null;
+                    if (attributes != null && !dropped && _deformer == null && g.SharesAttributes(attributes))
+                    {
+                        bounds = boundsCache.GetValue(g.Positions, _ =>
+                        {
+                            float[] b = new float[6];
+                            g.ComputeBounds(out b[0], out b[1], out b[2], out b[3], out b[4], out b[5]);
+                            return b;
+                        });
+                    }
+                    else
+                    {
+                        SplatPacking spare; pool.TryTake(out spare);
+                        packed = UniversalGaussianRenderer.Pack(g, maxTex, maxSh, spare, false, null, viewPassOk);
+                    }
                     if (addressable == null && _deformer == null && !dropped)
                     {
                         // the source will reuse this frame object for its next frame, but the renderer keeps the centres for sorting: give it its own copy
@@ -1031,7 +1067,7 @@ namespace Moholo.UniversalGaussianSplatting
                         g = own;
                     }
                     System.Threading.Interlocked.Add(ref _statDecodeTicks, System.Diagnostics.Stopwatch.GetTimestamp() - t0); System.Threading.Interlocked.Increment(ref _statDecoded);
-                    return new Prepared { Source = src, Frame = g, Packing = packed, MaskStamp = dropped ? cm.Version : 0 };
+                    return new Prepared { Source = src, Frame = g, Packing = packed, PositionBounds = bounds, MaskStamp = dropped ? cm.Version : 0 };
                 };
 #if UNITY_WEBGL && !UNITY_EDITOR
                 var tcs = new TaskCompletionSource<Prepared>();
