@@ -2,7 +2,7 @@
 
 **Free, open-source Gaussian splatting for Unity 6.** Drop a capture into a scene or play an animated sequence with your own camera. Load PLY, SPLAT, KSPLAT, SPZ, SOG, glTF and OpenUSD. The MIT-licensed package uses Unity APIs and ships without native libraries.
 
-[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting.mp4) · [See device benchmarks](#how-many-gaussians-fit-in-a-frame) · [Add a file format](docs/PLUGINS.md)
+[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [WebXR](#immersive-webxr) · [File playback](docs/FILES.md) · [Recordings](#on-device-recordings) · [Add a file format](docs/PLUGINS.md)
 
 **1.0.0-pre.3** · [User guide](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.3) · [MIT License](LICENSE)
 
@@ -58,6 +58,7 @@ Quest Pro used 75% render scale. The full-resolution test missed the target even
 | Quest Pro | 72 FPS | 935 × 1029 | 40,000 | 15,000 |
 | Galaxy S20 FE | 60 FPS | 809 × 755 | 130,000 | 15,000 |
 | Galaxy S20 FE | 30 FPS | 809 × 755 | 300,000 | 150,000† |
+| Galaxy S26 | 30 FPS | 818 × 755 | 600,000 | 200,000 |
 | Galaxy S24 | 30 FPS | 818 × 755 | 350,000† | 150,000† |
 
 [WebXR timing, raw trials and passthrough](docs/WEBXR.md) cover a separate stereo browser workload. The S20 FE confirmed 150,000 dynamic Gaussians at 30 FPS on the first grid and 130,000 on a repeat. The iPhone 14 browser did not offer WebXR. On Quest 3, the wearer saw the animated dancer over the room in native Unity. In WebXR passthrough the wearer saw the dancer disappear intermittently. That test failed visual verification.
