@@ -39,6 +39,13 @@ The native clip ends when the object leaves the captured view. The browser clip 
 
 ### Native passthrough capacity
 
-At **1260 × 1320 per eye** the Quest 3 confirmed **350,000 static Gaussians at 72 FPS** with the Meta camera subsystem active in Unity OpenXR. This result uses fewer pixels than the native VR test. All 1,296 frames across the three accepted windows had a submission. The [left](devices/quest-3-mr-static-72-350000-left.png) and [right](devices/quest-3-mr-static-72-350000-right.png) app layers have transparent backgrounds.
+On Quest 3, Unity OpenXR used 1260 × 1320 per eye with the Meta camera subsystem running. This test draws fewer pixels than the full-resolution VR test. The count represents the entire scene seen by both eyes. These are the highest confirmed short runs on this grid.
 
-The [initial sweep](devices/quest-3-mr-first.csv) reached the end of the static grid. The [higher sweep](devices/quest-3-mr-higher.csv) reached 507,000 in a short probe. No higher count completed three passing confirmations before we stopped the test as the headset heated up. The upper limit remains unresolved. We excluded all windows interrupted by focus loss. The initial dynamic sweep stopped without a confirmed count.
+| Workload | Target | Confirmed count | Left eye | Right eye |
+| --- | ---: | ---: | --- | --- |
+| [Static](devices/quest-3-mr-static.csv) | 72 FPS | 500,000 | [View](devices/quest-3-mr-static-72-500000-left.png) | [View](devices/quest-3-mr-static-72-500000-right.png) |
+| [Dynamic](devices/quest-3-mr-dynamic.csv) | 72 FPS | 220,000 | [A](devices/quest-3-mr-dynamic-72-220000-left.png) / [B](devices/quest-3-mr-dynamic-72-220000-b-left.png) | [A](devices/quest-3-mr-dynamic-72-220000-right.png) / [B](devices/quest-3-mr-dynamic-72-220000-b-right.png) |
+
+**Static.** The [first sweep](devices/quest-3-mr-first.csv) reached 350,000 ([left](devices/quest-3-mr-static-72-350000-left.png), [right](devices/quest-3-mr-static-72-350000-right.png)). A [longer search](devices/quest-3-mr-higher.csv) reached 507,000 in a three-second probe but could not confirm it. We stopped as the device heated up. After cooling, 500,000 passed three six-second windows with 1,285 submissions. The 510,000 probe missed. We excluded and retried three interrupted confirmations. The higher count is a short-run result. The long search also missed at 500,000, so this result does not establish sustained capacity.
+
+**Dynamic.** The [short probes](devices/quest-3-mr-dynamic-probes.csv) reached 240,000. That count missed a confirmation. The 235,000 probe did not complete all confirmation windows before the temperature stop. At 220,000, the first two valid confirmations passed. The temperature stop ended that session. After cooling, the same workload passed the remaining six-second window. The CSV identifies both launches. The exact limit between these counts remains open.

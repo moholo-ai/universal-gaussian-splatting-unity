@@ -28,11 +28,12 @@ Without Git, download the **.tgz** from the release and choose **Install package
 
 ## How many Gaussians fit in a frame?
 
-We tested the Quick Start knot in Unity 6.3 with the free 1.0.0-pre.2 package. The knot turns in both tests. **Static** keeps the geometry fixed. **Dynamic** changes every Gaussian’s position on every frame using precomputed data in memory. Timings include uploads and rendering and exclude decoding and network transfer.
+We tested the Quick Start knot in Unity 6.3. Native passthrough used a 1.0.0-pre.3 preview. The other capacity tests used 1.0.0-pre.2. The knot turns in both tests. **Static** keeps the geometry fixed. **Dynamic** changes every Gaussian’s position on every frame using precomputed data in memory. Timings include uploads and rendering and exclude decoding and network transfer.
 
 | Native Unity or mobile browser | Target | Resolution | Static | Dynamic |
 | --- | ---: | --- | ---: | ---: |
 | Quest 3 · Vulkan | 72 FPS | 2016 × 1760 per eye | 210,000 | 202,000 |
+| [Quest 3 · Unity passthrough](docs/WEBXR.md#native-passthrough-capacity) | 72 FPS | 1260 × 1320 per eye | 500,000 | 220,000 |
 | Quest Pro · Vulkan | 72 FPS | 1440 × 1200 per eye | 30,000 | 25,000 |
 | Galaxy S24 · Vulkan | 60 FPS | 2340 × 1080 | ≥2,000,000 | ≥300,000 |
 | Galaxy S24 · Vulkan | 30 FPS | 2340 × 1080 | ≥2,000,000 | ≥300,000 |
@@ -41,7 +42,7 @@ We tested the Quick Start knot in Unity 6.3 with the free 1.0.0-pre.2 package. T
 | iPhone 14 · Safari WebGL 2 | 60 FPS | 960 × 540 | 530,000 | 150,000 |
 | iPhone 14 · Safari WebGL 2 | 30 FPS | 960 × 540 | 930,000 | 360,000 |
 
-Each number is the highest confirmed count on the tested grid. **≥** means the grid ended before a failure. Quest 3 missed at 211,000 static and 203,000 dynamic. The 72 FPS tests require three six-second confirmations. The mobile tests require 15 seconds. We allow 2% timing tolerance and at most 2% late frames. See [full measurements and repeatability](docs/BENCHMARKS.md).
+Each number is the highest confirmed count on the tested grid. **≥** means the grid ended before a failure. Quest 3 VR missed at 211,000 static and 203,000 dynamic. Passthrough used a smaller render target and a different XR runtime. The 72 FPS tests require three six-second confirmations. The mobile tests require 15 seconds. We allow 2% timing tolerance and at most 2% late frames. See [full measurements and repeatability](docs/BENCHMARKS.md).
 
 Quest Pro used 75% render scale. The full-resolution test missed the target even at 1,000. Safari drew one view. Its 60 FPS dynamic repeat reached 140,000. Native iOS remains unmeasured.
 
@@ -54,7 +55,7 @@ Quest Pro used 75% render scale. The full-resolution test missed the target even
 | Galaxy S24 | 60 FPS | 818 × 755 | No pass | No pass |
 | Galaxy S24 | 30 FPS | 818 × 755 | ≥350,000 | ≥150,000 |
 
-[WebXR timing, raw trials and passthrough](docs/WEBXR.md) cover a separate stereo browser workload. The iPhone 14 browser did not offer WebXR. Quest 3 native passthrough confirmed **350,000 static at 72 FPS** at 1260 × 1320 per eye. The wearer also saw the animated dancer over the room. In WebXR passthrough the wearer saw the dancer disappear intermittently. That test failed visual verification.
+[WebXR timing, raw trials and passthrough](docs/WEBXR.md) cover a separate stereo browser workload. The iPhone 14 browser did not offer WebXR. On Quest 3, the wearer saw the animated dancer over the room in native Unity. In WebXR passthrough the wearer saw the dancer disappear intermittently. That test failed visual verification.
 
 ### When playback includes file reads
 
