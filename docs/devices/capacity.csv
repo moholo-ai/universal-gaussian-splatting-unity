@@ -15,6 +15,8 @@ Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,30,static,2600000,next ste
 Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,30,dynamic,300000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 RTX 4090,UGS,Unity Built-in,Direct3D 11,1920,1080,single,60,static,43000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 RTX 4090,UGS,Unity Built-in,Direct3D 11,1920,1080,single,60,dynamic,1650000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+RTX 3080,UGS,Unity Built-in (shared GPU),Direct3D 11,1920,1080,single,60,static,12000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md#windows-on-rtx-3080
+RTX 3080,UGS,Unity Built-in (shared GPU),Direct3D 11,1920,1080,single,60,dynamic,800000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md#windows-on-rtx-3080
 Galaxy S20 FE,UGS,Unity Built-in,Vulkan,2400,1080,single,60,static,310000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 Galaxy S20 FE,UGS,Unity Built-in,Vulkan,2400,1080,single,60,dynamic,265000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 Galaxy S20 FE,UGS,Unity Built-in,Vulkan,2400,1080,single,30,static,1000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
@@ -52,3 +54,4 @@ Galaxy S26,UGS,Unity URP comparison,Vulkan,2340,1080,single,60,static,3250000,ne
 Galaxy S26,Aras P.,Unity URP comparison,Vulkan,2340,1080,single,60,static,1500000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity
 Galaxy S26,SplatVFX,Unity URP comparison,Vulkan,2340,1080,single,60,static,500000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity
 RTX 4090,UGS,Unity Built-in position streaming,Direct3D 11,1920,1080,single,60,dynamic,4000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md#position-streaming-on-rtx-4090
+RTX 3080,UGS,Unity Built-in position streaming (shared GPU),Direct3D 11,1920,1080,single,60,dynamic,1750000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md#windows-on-rtx-3080

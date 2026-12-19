@@ -42,6 +42,7 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | Galaxy S24 · Vulkan | 60 FPS | 2340 × 1080 | 2,000,000 | 350,000 |
 | Galaxy S24 · Vulkan | 30 FPS | 2340 × 1080 | 2,600,000 | 300,000† |
 | RTX 4090 · Direct3D 11 | 60 FPS | 1920 × 1080 | 43,000,000 | 1,650,000 |
+| RTX 3080 · Direct3D 11 · shared GPU | 60 FPS | 1920 × 1080 | 12,000,000 | 800,000 |
 | Galaxy S20 FE · Vulkan | 60 FPS | 2400 × 1080 | 310,000 | 265,000 |
 | Galaxy S20 FE · Vulkan | 30 FPS | 2400 × 1080 | 1,000,000 | 375,000 |
 | iPhone 14 · Safari WebGL 2 | 60 FPS | 960 × 540 | 530,000 | 150,000 |
@@ -70,11 +71,12 @@ Without Git, download the **.tgz** from the release and choose **Install package
 
 ### UGS position streaming · development build
 
-| RTX 4090 · Direct3D 11 | Target | Resolution | Full frame | Positions only |
+| GPU · API | Target | Resolution | Full frame | Positions only |
 | --- | ---: | ---: | ---: | ---: |
-| Animated Gaussians | 60 FPS | 1920 × 1080 | 1,650,000 | 4,000,000 |
+| RTX 4090 · Direct3D 11 | 60 FPS | 1920 × 1080 | 1,650,000 | 4,000,000 |
+| RTX 3080 · Direct3D 11 · shared GPU | 60 FPS | 1920 × 1080 | 800,000 | 1,750,000 |
 
-[Measurements and captures](docs/BENCHMARKS.md#position-streaming-on-rtx-4090) · [4,000,000 in motion](docs/devices/rtx-4090-positions-4000000.gif) · [Source API](docs/PLUGINS.md#streaming-positions)
+[RTX 4090 data](docs/BENCHMARKS.md#position-streaming-on-rtx-4090) · [RTX 3080 data](docs/BENCHMARKS.md#windows-on-rtx-3080) · [4,000,000 in motion](docs/devices/rtx-4090-positions-4000000.gif) · [Source API](docs/PLUGINS.md#streaming-positions)
 
 ### Desktop comparison
 

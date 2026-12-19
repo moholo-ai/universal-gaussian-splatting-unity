@@ -9,6 +9,7 @@ The benchmark asks how many degree-zero Gaussians a device can load and draw at 
 | Quest 3 | 72 | Native multiview measurements below |
 | Quest Pro | 72 | Native multiview measurements at two resolutions below |
 | RTX 4090 | 60 | Native Direct3D 11, [file playback](FILES.md) and [renderer comparison](COMPARISON.md) |
+| RTX 3080 | 60 | [Native Direct3D 11 and position streaming](#windows-on-rtx-3080) and [renderer comparison](COMPARISON.md) |
 | Galaxy S20 FE | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | Galaxy S26 | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | Galaxy S24 | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
@@ -141,6 +142,18 @@ For this degree-zero scene the upload falls from 40 to 12 bytes per Gaussian aft
 This separate capture shows 48 successive poses at 4,000,000 Gaussians. The GIF plays at 20 frames per second.
 
 ![Four million animated Gaussians using UGS position streaming on RTX 4090](devices/rtx-4090-positions-4000000.gif)
+
+### Windows on RTX 3080
+
+The same development build used for the RTX 4090 position tests ran in Unity 6000.3.8f1 with Built-in rendering, Direct3D 11 and a 1920 × 1080 offscreen target. Each count ran for 15 seconds after warm-up. A separate compute job shared the GPU. These counts describe that workload and may be lower than the limits on an idle GPU.
+
+| Workload | Target | Highest confirmed count and captures | Next count that missed |
+| --- | ---: | ---: | ---: |
+| Static | 60 FPS | [12,000,000](devices/rtx-3080-static-60-12000000.png) | 13,000,000 |
+| Dynamic · full frame | 60 FPS | 800,000 · [A](devices/rtx-3080-dynamic-60-800000.png) / [B](devices/rtx-3080-dynamic-60-800000-b.png) | 850,000 |
+| Dynamic · positions only | 60 FPS | 1,750,000 · [A](devices/rtx-3080-positions-60-1750000.png) / [B](devices/rtx-3080-positions-60-1750000-b.png) | 2,000,000 |
+
+[Raw measurements](devices/rtx-3080.csv) · [Position streaming](PLUGINS.md#streaming-positions) · [Separate URP comparison](COMPARISON.md#capacity-at-60-fps)
 
 ### Galaxy S20 FE on Android
 
