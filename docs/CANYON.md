@@ -20,9 +20,11 @@ The camera can sit inside the background bounds. Automatic transparent sorting c
 
 ## Device recordings
 
-The [16-second overview](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting.mp4) uses cropped excerpts from real device recordings. The [full previews](../README.md#on-device-recordings) link to the individual videos. Recording can affect playback speed. The [capacity tests](BENCHMARKS.md) ran separately.
+The [16-second overview](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting-v2.mp4) uses cropped excerpts from real device recordings. The [full previews](../README.md#on-device-recordings) link to the individual videos. Recording can affect playback speed. The [capacity tests](BENCHMARKS.md) ran separately.
 
-The [Quest 3 retake](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-smooth.mp4) uses 85,000 static and 17,600 animated Gaussians. The recorder sampled the right eye before lens distortion, held the camera still and deferred JPEG encoding until the capture ended. The video contains one continuous pass through the animation, with a maximum source gap of 47 ms. Replay returns to the starting pose.
+The [Quest 3 retake](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-wide.mp4) uses 188,452 static and 33,200 animated Gaussians. The recorder sampled the right eye before lens distortion, held the camera still and deferred JPEG encoding until the capture ended. The video contains one continuous pass through the animation, with a maximum source gap of 55 ms. Replay returns to the starting pose.
+
+The earlier Quest 3 recording showed a brown haze across the rocks. Splitting the broadest nearby ground Gaussians into smaller ones cleared the view. To try this version in a copy of the demo project, download the [Quest 3 background](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/Canyon-Quest3.splat) and replace the contents of `Assets/Canyon/Canyon.splat`. Keep the existing `.meta` file so the scenes still reference it. The dancer sequence is unchanged. The downloadable project retains its original background. See the [checksums](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/SHA256SUMS-quest3) for the revised background and videos.
 
 The original Quest 3 and Quest Pro videos in the release had long gaps between captured frames. We kept the original files for reference and excluded them from the previews.
 

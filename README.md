@@ -2,7 +2,7 @@
 
 **Free, open-source Gaussian splatting for Unity 6.** Drop a capture into a scene or play an animated sequence with your own camera. Load PLY, SPLAT, KSPLAT, SPZ, SOG, glTF and OpenUSD. The MIT-licensed package uses Unity APIs and ships without native libraries.
 
-[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [WebXR](#immersive-webxr) · [File playback](docs/FILES.md) · [Recordings](#on-device-recordings) · [Add a file format](docs/PLUGINS.md)
+[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting-v2.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [WebXR](#immersive-webxr) · [File playback](docs/FILES.md) · [Recordings](#on-device-recordings) · [Add a file format](docs/PLUGINS.md)
 
 **1.0.0-pre.3** · [User guide](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.3) · [MIT License](LICENSE)
 
@@ -73,11 +73,11 @@ At one million static Gaussians with an orbiting camera, Universal Gaussian Spla
 
 ### On-device recordings
 
-Select a preview to download the MP4. The phones and Windows show 179,630 static and 33,200 animated Gaussians. Quest 3 shows 85,000 static and 17,600 animated Gaussians in the right eye. The [recordings](docs/CANYON.md#device-recordings) run separately from the timing tests.
+Select a preview to download the MP4. The phones and Windows show 179,630 static and 33,200 animated Gaussians. Quest 3 shows 188,452 static and 33,200 animated Gaussians in the right eye. The [recordings](docs/CANYON.md#device-recordings) run separately from the timing tests.
 
 | Quest 3 | iPhone 14 · Safari | Windows |
 | --- | --- | --- |
-| [![Quest 3 recording](docs/devices/quest-3-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-smooth.mp4) | [![iPhone 14 · Safari recording](docs/devices/iphone-14-safari-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/iphone-14-safari-canyon.mp4) | [![Windows recording](docs/devices/windows-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/windows-canyon.mp4) |
+| [![Quest 3 recording](docs/devices/quest-3-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-wide.mp4) | [![iPhone 14 · Safari recording](docs/devices/iphone-14-safari-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/iphone-14-safari-canyon.mp4) | [![Windows recording](docs/devices/windows-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/windows-canyon.mp4) |
 
 | Galaxy S20 FE | Galaxy S24 | Galaxy S26 |
 | --- | --- | --- |
