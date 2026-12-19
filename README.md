@@ -47,7 +47,9 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | iPhone 14 · Safari WebGL 2 | 60 FPS | 960 × 540 | 530,000 | 150,000 |
 | iPhone 14 · Safari WebGL 2 | 30 FPS | 960 × 540 | 930,000 | 360,000 |
 
-[Measurements and † test ceilings](docs/BENCHMARKS.md#timing) · [File playback](docs/FILES.md)
+† The device met the target at the highest count tested.
+
+[Measurements](docs/BENCHMARKS.md#timing) · [File playback](docs/FILES.md)
 
 ### Immersive WebXR
 
@@ -61,6 +63,8 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | Galaxy S20 FE | 30 FPS | 809 × 755 | 300,000 | 150,000† |
 | Galaxy S26 | 30 FPS | 818 × 755 | 600,000 | 200,000 |
 | Galaxy S24 | 30 FPS | 818 × 755 | 350,000† | 150,000† |
+
+† The device met the target at the highest count tested.
 
 [WebXR data and passthrough recordings](docs/WEBXR.md) · [iPhone stereo clip](docs/devices/webxr-iphone-14-polyfill-10000.gif)
 
@@ -81,6 +85,8 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | RTX 4090 · Vulkan | Static | 32,000,000 | 14,000,000 | 8,388,608† |
 | Apple M5 Max · Metal | Static | 10,000,000 | 7,000,000 | 4,000,000 |
 | RTX 3080 · Direct3D 12 | Static | 16,000,000 | 12,000,000 | 7,000,000 |
+
+† SplatVFX reached its [default graph capacity](docs/COMPARISON.md#capacity-at-60-fps).
 
 ### Static rendering with an orbiting camera
 
