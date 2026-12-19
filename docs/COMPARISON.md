@@ -1,6 +1,46 @@
-# Three Unity renderers on the same GPU
+# Comparing three Unity renderers
 
-This comparison measures rendering speed for a static, degree-zero scene. The orbit test changes the camera while every Gaussian stays fixed. See [file playback](FILES.md) for changing geometry and per-frame decoding in Universal Gaussian Splatting.
+## Capacity at 60 FPS
+
+Each entry is the largest count confirmed on the tested grid. Select a GPU for its raw measurements or a count for a camera capture. The comparison covers static scenes. See [UGS sequence playback](FILES.md) for animated files.
+
+| GPU · API | Workload | UGS | Aras P. | SplatVFX | Next miss in the same order |
+| --- | --- | ---: | ---: | ---: | --- |
+| [RTX 4090 · Vulkan](devices/capacity-4090-static.csv) | Static | [32,000,000](devices/capacity-4090-static-ugs-32000000.png) | [14,000,000](devices/capacity-4090-static-aras-14000000.png) | [8,388,608†](devices/capacity-4090-static-vfx-8388608.png) | 33,000,000 / 15,000,000 / graph limit |
+| [Apple M5 Max · Metal](devices/capacity-m5-static.csv) | Static | [10,000,000](devices/capacity-m5-static-ugs-10000000.png) | [7,000,000](devices/capacity-m5-static-aras-7000000.png) | [4,000,000](devices/capacity-m5-static-vfx-4000000.png) | 11,000,000 / 8,000,000 / 5,000,000 |
+| [RTX 3080 · Direct3D 12](devices/capacity-3080-static.csv) | Static | [16,000,000](devices/capacity-3080-static-ugs-16000000.png) | [12,000,000](devices/capacity-3080-static-aras-12000000.png) | [7,000,000](devices/capacity-3080-static-vfx-7000000.png) | 17,000,000 / 13,000,000 / 8,000,000 |
+
+† SplatVFX reached the [default graph capacity](https://github.com/keijiro/SplatVFX/blob/b1fd6987f528cae1b6e9445224925bc117c66e97/jp.keijiro.splat-vfx/VFX/Splat.vfx). Higher counts would require editing the graph. The Aras P. version tested accepts up to 16,000,000 Gaussians per asset.
+
+### What the numbers measure
+
+The same Unity URP project renders a 1920 × 1080 offscreen target with Render Graph, Gamma color space, VSync off, no HDR or MSAA. The Windows builds use Unity 6000.3.8f1 and URP 17.3.0. Apple M5 Max uses Unity 6000.6.7f1 and URP 17.6.0. Compare renderers within a row. The separate [Built-in pipeline tests](BENCHMARKS.md) use different rendering settings.
+
+Each run uses the [same knot and turn](BENCHMARKS.md#workloads). Counts are tested for 15 seconds after at least 1.25 seconds of warm-up. A pass requires the [same frame timing thresholds](BENCHMARKS.md#timing), zero interruptions or errors and a successful frame check for every measured interval. We search in steps of 1,000,000 static Gaussians, with an extra trial at the SplatVFX graph limit. The results describe short runs. File reads, scene setup and image readback are outside the timer.
+
+**Static** keeps the geometry fixed while the object turns. All three renderers use the same generated positions, colors, scales, rotations and opacity. The test passes them through a static source in UGS, a binary PLY in Aras P. and the supplied graph with a SplatData object in SplatVFX. Shading and blending differ.
+
+In the CSV, `checks` counts UGS submissions, completed camera callbacks with the expected Aras P. count and valid render resources, or completed camera callbacks with the expected SplatVFX count, live particles and an unculled effect. We checked the resulting images separately. The counters do not measure display presentation.
+
+### Android capacity
+
+We tested the same Unity 6000.3.8f1 URP scene on Android ARM64 with Vulkan at 2340 × 1080. Each trial starts a new player, warms up for at least 1.25 seconds and measures 15 seconds. We let the phone cool between launches if the battery reading exceeds 41 °C. Compare within a row. The separate [Built-in pipeline tests](BENCHMARKS.md) use a different project and search grid.
+
+| Device · target | Workload | UGS | Aras P. | SplatVFX | Next miss in the same order |
+| --- | --- | ---: | ---: | ---: | --- |
+| [Galaxy S26 · 60 FPS](devices/capacity-s26-60-static.csv) | Static | [3,250,000](devices/capacity-s26-60-static-ugs-3250000.png) | [1,500,000](devices/capacity-s26-60-static-aras-1500000.png) | [500,000](devices/capacity-s26-60-static-vfx-500000.png) | 3,500,000 / 1,750,000 / 750,000 |
+
+### Device compatibility
+
+The RTX 3080 Vulkan player stopped during Unity initialization before a renderer loaded. A separate headless Direct3D 12 attempt produced no camera submissions. We excluded both attempts. The table uses Direct3D 12 in an active desktop session on an RTX 3080 10 GB. These startup problems cannot be attributed to any of the three renderers.
+
+### Gracia playback at 104,379 Gaussians
+
+On Apple M5 Max, the [Gracia Unity SDK](https://marketplace.unity.com/packages/sdk/gracia-3dgs-4dgs-885433) reported **104,379 Gaussians** when an original MINT file finished loading. We verified motion in two captures during a 15-second run at 1920 × 1080 in Unity 6000.6.7f1 with Metal. No measured interval exceeded 33 ms. This is the count reported at load for one recording. It can vary during playback. The three-renderer tests use a generated workload, so this observation cannot establish a Gracia capacity limit or a performance ranking.
+
+## Earlier static comparison
+
+The following comparison uses a different camera path, Linear color space and three two-second windows per count. See [file playback](FILES.md) for changing geometry and per-frame decoding in Universal Gaussian Splatting.
 
 ## Application FPS at 1920 × 1080
 

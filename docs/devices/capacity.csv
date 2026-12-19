@@ -1,0 +1,49 @@
+device,renderer,workload,api,width,height,view,target_fps,geometry,confirmed_gaussians,boundary,details
+Quest 3,UGS,Unity Built-in,Vulkan,2016,1760,per eye,72,static,210000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Quest 3,UGS,Unity Built-in,Vulkan,2016,1760,per eye,72,dynamic,202000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Quest 3,UGS,Unity passthrough,Vulkan,1260,1320,per eye,72,static,500000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md#native-passthrough-capacity
+Quest 3,UGS,Unity passthrough,Vulkan,1260,1320,per eye,72,dynamic,220000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md#native-passthrough-capacity
+Quest Pro,UGS,Unity Built-in,Vulkan,1440,1200,per eye,72,static,30000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Quest Pro,UGS,Unity Built-in,Vulkan,1440,1200,per eye,72,dynamic,25000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,60,static,3200000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,60,dynamic,550000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,30,static,7000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,30,dynamic,1100000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,60,static,2000000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,60,dynamic,300000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,30,static,2000000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,30,dynamic,300000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+RTX 4090,UGS,Unity Built-in,Direct3D 11,1920,1080,single,60,static,43000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+RTX 4090,UGS,Unity Built-in,Direct3D 11,1920,1080,single,60,dynamic,1650000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S20 FE,UGS,Unity Built-in,Vulkan,2400,1080,single,60,static,310000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S20 FE,UGS,Unity Built-in,Vulkan,2400,1080,single,60,dynamic,265000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S20 FE,UGS,Unity Built-in,Vulkan,2400,1080,single,30,static,1000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S20 FE,UGS,Unity Built-in,Vulkan,2400,1080,single,30,dynamic,375000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+iPhone 14,UGS,Safari,WebGL 2,960,540,single,60,static,530000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+iPhone 14,UGS,Safari,WebGL 2,960,540,single,60,dynamic,150000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+iPhone 14,UGS,Safari,WebGL 2,960,540,single,30,static,930000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+iPhone 14,UGS,Safari,WebGL 2,960,540,single,30,dynamic,360000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Quest 3,UGS,WebXR immersive VR,WebGL 2,1680,1760,per eye,72,static,50000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Quest 3,UGS,WebXR immersive VR,WebGL 2,1680,1760,per eye,72,dynamic,25000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Quest Pro,UGS,WebXR immersive VR,WebGL 2,935,1029,per eye,72,static,40000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Quest Pro,UGS,WebXR immersive VR,WebGL 2,935,1029,per eye,72,dynamic,15000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,60,static,130000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,60,dynamic,15000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,30,static,300000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,30,dynamic,150000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S26,UGS,WebXR immersive VR,WebGL 2,818,755,per eye,30,static,600000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S26,UGS,WebXR immersive VR,WebGL 2,818,755,per eye,30,dynamic,200000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S24,UGS,WebXR immersive VR,WebGL 2,818,755,per eye,30,static,350000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S24,UGS,WebXR immersive VR,WebGL 2,818,755,per eye,30,dynamic,150000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+RTX 4090,UGS,Unity URP comparison,Vulkan,1920,1080,single,60,static,32000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+RTX 4090,Aras P.,Unity URP comparison,Vulkan,1920,1080,single,60,static,14000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+RTX 4090,SplatVFX,Unity URP comparison,Vulkan,1920,1080,single,60,static,8388608,graph capacity,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+Apple M5 Max,UGS,Unity URP comparison,Metal,1920,1080,single,60,static,10000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+Apple M5 Max,Aras P.,Unity URP comparison,Metal,1920,1080,single,60,static,7000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+Apple M5 Max,SplatVFX,Unity URP comparison,Metal,1920,1080,single,60,static,4000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+RTX 3080,UGS,Unity URP comparison,Direct3D 12,1920,1080,single,60,static,16000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+RTX 3080,Aras P.,Unity URP comparison,Direct3D 12,1920,1080,single,60,static,12000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+RTX 3080,SplatVFX,Unity URP comparison,Direct3D 12,1920,1080,single,60,static,7000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#capacity-at-60-fps
+Galaxy S26,UGS,Unity URP comparison,Vulkan,2340,1080,single,60,static,3250000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity
+Galaxy S26,Aras P.,Unity URP comparison,Vulkan,2340,1080,single,60,static,1500000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity
+Galaxy S26,SplatVFX,Unity URP comparison,Vulkan,2340,1080,single,60,static,500000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/COMPARISON.md#android-capacity

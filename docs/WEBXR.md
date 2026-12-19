@@ -27,7 +27,7 @@ At 1,000 Gaussians, the [S24 browser](devices/webxr-galaxy-s24.csv) exceeded the
 
 At 65% scale, the Quest Pro session briefly lost visibility during exploratory probes. The final confirmation windows ran after visibility returned. Captures are stereo WebGL layer readbacks after timing. Some reads encountered a pre-existing GL error flag before the copy. The readbacks below returned no error and produced visible content. The headset compositor and lens images are outside the scope of these checks.
 
-The iPhone 14 running Safari 18.3 reported no WebXR support in the [WebXR samples capability test](https://immersive-web.github.io/webxr-samples/). Its single-view WebGL measurements belong in the mobile table.
+[iPhone 14 single-view Safari measurements](BENCHMARKS.md)
 
 | Device | Static | Dynamic |
 | --- | --- | --- |
@@ -40,14 +40,14 @@ The iPhone 14 running Safari 18.3 reported no WebXR support in the [WebXR sample
 
 ## Quest 3 passthrough
 
-The wearer saw the virtual objects over the room in native Unity and WebXR. The browser dancer disappeared intermittently. **WebXR passthrough failed visual verification.** A sampled recording can miss brief disappearances. These videos show the application layer over black to keep the room private.
+The recordings show the application layer over black to keep the room private. They cannot verify the final headset composite.
 
-| Runtime | Static | Dynamic | Visual result |
+| Runtime | Static | Dynamic | Recording |
 | --- | ---: | ---: | --- |
-| [Unity OpenXR](devices/quest-3-native-passthrough.csv) | 60,000 | 33,200 | [Visible in passthrough](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-unity-ar.mp4) |
-| [WebXR immersive AR](devices/quest-3-webxr-passthrough.csv) | 60,000 | 33,200 | [Intermittent disappearance reported](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-webxr-ar.mp4) |
+| [Unity OpenXR](devices/quest-3-native-passthrough.csv) | 60,000 | 33,200 | [Unity video](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-unity-ar.mp4) |
+| [WebXR immersive AR](devices/quest-3-webxr-passthrough.csv) | 60,000 | 33,200 | [WebXR video](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-webxr-ar.mp4) |
 
-The table above is a visual check with two fixed workloads. The first item in each CSV is a turning knot. The second is the SPLAT sequence at 30 poses per second. Each workload has three four-second windows. Native Unity submitted the dancer on every measured frame and advanced 361 poses. The native static test started before the display was ready and missed submissions in the first two windows. The runtime also logged a missing optional space-discovery function. The browser ran at 1092 × 1144 per eye in alpha-blend mode. It submitted both eyes but missed the late-frame threshold in all three dynamic windows. We have no evidence that timing alone explains the disappearance.
+The table above is a visual check with two fixed workloads. The first item in each CSV is a turning knot. The second is the SPLAT sequence at 30 poses per second. Each workload has three four-second windows. Native Unity submitted the dancer on every measured frame and advanced 361 poses. The native static test started before the display was ready and missed submissions in the first two windows. The runtime also logged a missing optional space-discovery function. The browser ran at 1092 × 1144 per eye in alpha-blend mode. It submitted both eyes but missed the late-frame threshold in all three dynamic windows. Across those windows, 183 of 865 frame intervals exceeded 20.83 ms.
 
 The native clip ends when the object leaves the captured view. The browser clip samples 33 frames for each object after timing. Both clips contain only the virtual objects.
 

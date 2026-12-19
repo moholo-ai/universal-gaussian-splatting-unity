@@ -10,6 +10,7 @@ The benchmark asks how many degree-zero Gaussians a device can load and draw at 
 | Quest Pro | 72 | Native multiview measurements at two resolutions below |
 | RTX 4090 | 60 | Native Direct3D 11, [file playback](FILES.md) and [renderer comparison](COMPARISON.md) |
 | Galaxy S20 FE | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
+| Galaxy S26 | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | Galaxy S24 | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | iPhone 14 | 30 and 60 | Safari WebGL 2 at 960 × 540 |
 
@@ -25,6 +26,8 @@ The Quest results use native Unity players. The Safari results use a single WebG
 - Use Unity 6000.3.8f1, Built-in rendering, no MSAA, the default sort selection and the free base package 1.0.0-pre.2. On Quest, use an ARM64 IL2CPP player with Vulkan and single-pass multiview. Verify that a running XR display reports 72 Hz and the camera is stereo. Record eye resolution separately for each headset. The two eyes draw the same scene, so the count is per scene.
 
 ## Timing
+
+In the README, † marks the largest count tested on that grid. For SplatVFX, it marks the [graph capacity](COMPARISON.md#capacity-at-60-fps).
 
 Allow at least 1.25 seconds to warm up at each count. A binary search over a fixed list uses three-second probes. A candidate must then pass three separate six-second windows on Quest. An interruption invalidates that window. Retry it after the headset wakes. If a confirmation misses the target, step down and repeat.
 
@@ -136,6 +139,17 @@ The first 60 FPS run confirmed [300,000 static](devices/galaxy-s20-fe-static-60-
 The first 30 FPS run reached its dynamic ceiling of 300,000. An [extended search](devices/galaxy-s20-fe-higher.csv) in steps of 25,000 confirmed 375,000 with a new pose on all 443 measured frames. Short probes passed as high as 475,000. Those higher counts missed the 15-second confirmation.
 
 See [WebXR](WEBXR.md) for browser tests.
+
+### Galaxy S26
+
+The SM-S942U used Unity 6000.3.8f1, Vulkan, an Adreno 840 and a 2340 × 1080 view. Each count in the extended search ran for 15 seconds in a fresh launch, after warm-up. The phone cooled between trials whenever the battery reading exceeded 41 °C. The figures describe short runs. [Raw measurements](devices/galaxy-s26.csv) · [File playback](FILES.md) · [WebXR](WEBXR.md)
+
+| Target | Static | Dynamic | Next miss, static / dynamic |
+| --- | ---: | ---: | ---: |
+| 60 FPS | [3,200,000](devices/galaxy-s26-static-60-3200000.png) | 550,000 · [A](devices/galaxy-s26-dynamic-60-550000.png) / [B](devices/galaxy-s26-dynamic-60-550000-b.png) | 3,300,000 / 600,000 |
+| 30 FPS | [7,000,000](devices/galaxy-s26-static-30-7000000.png) | 1,100,000 · [A](devices/galaxy-s26-dynamic-30-1100000.png) / [B](devices/galaxy-s26-dynamic-30-1100000-b.png) | 7,200,000 / 1,150,000 |
+
+In the initial continuous test, 2,000,000 static Gaussians passed a three-second probe at 60 FPS but missed over 15 seconds. The warm phone confirmed 1,500,000. We stopped that sweep after the 60 FPS static test. The table uses the separate launches marked `restart` in the CSV.
 
 ### Galaxy S24
 
