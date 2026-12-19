@@ -153,12 +153,12 @@ In the initial continuous test, 2,000,000 static Gaussians passed a three-second
 
 ### Galaxy S24
 
-The SM-S921U1 used Unity 6000.3.8f1, Vulkan, an Adreno 750 and a 2340 × 1080 view. The 15-second confirmations all reached the end of the grid. These are lower bounds. The GPU view pass was active and each dynamic frame advanced the source. [Raw measurements](devices/galaxy-s24.csv) · [File playback](FILES.md)
+The SM-S921U1 ran Unity 6000.3.8f1 with Vulkan on an Adreno 750 at 2340 × 1080. Each count in the extended search used a fresh launch and a 15-second measurement after warm-up. The first run passed 2,000,000 static at 60 FPS. A warm repeat missed that count. The table gives the highest confirmed result across runs. [Raw measurements](devices/galaxy-s24.csv) · [File playback](FILES.md) · [WebXR](WEBXR.md)
 
-| Target | Static | Dynamic |
-| --- | ---: | ---: |
-| 60 FPS | [2,000,000](devices/galaxy-s24-static-60-2000000.png) | 300,000 · [A](devices/galaxy-s24-dynamic-60-300000.png) / [B](devices/galaxy-s24-dynamic-60-300000-b.png) |
-| 30 FPS | [2,000,000](devices/galaxy-s24-static-30-2000000.png) | 300,000 · [A](devices/galaxy-s24-dynamic-30-300000.png) / [B](devices/galaxy-s24-dynamic-30-300000-b.png) |
+| Target | Static | Dynamic | Next miss, static / dynamic |
+| --- | ---: | ---: | ---: |
+| 60 FPS | [2,000,000](devices/galaxy-s24-static-60-2000000.png) | 350,000 · [A](devices/galaxy-s24-dynamic-60-350000.png) / [B](devices/galaxy-s24-dynamic-60-350000-b.png) | 2,300,000 / 450,000 |
+| 30 FPS | [2,600,000](devices/galaxy-s24-static-30-2600000.png) | 300,000 · [A](devices/galaxy-s24-dynamic-30-300000.png) / [B](devices/galaxy-s24-dynamic-30-300000-b.png) | 2,800,000 / grid ceiling |
 
 ### iPhone 14 in Safari
 

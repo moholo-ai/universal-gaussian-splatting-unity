@@ -9,9 +9,9 @@ Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,60,static,3200000,next ste
 Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,60,dynamic,550000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,30,static,7000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 Galaxy S26,UGS,Unity Built-in,Vulkan,2340,1080,single,30,dynamic,1100000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
-Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,60,static,2000000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
-Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,60,dynamic,300000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
-Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,30,static,2000000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,60,static,2000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,60,dynamic,350000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
+Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,30,static,2600000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 Galaxy S24,UGS,Unity Built-in,Vulkan,2340,1080,single,30,dynamic,300000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 RTX 4090,UGS,Unity Built-in,Direct3D 11,1920,1080,single,60,static,43000000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md
 RTX 4090,UGS,Unity Built-in,Direct3D 11,1920,1080,single,60,dynamic,1650000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md

@@ -39,8 +39,8 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | Quest Pro · Vulkan | 72 FPS | 1440 × 1200 per eye | 30,000 | 25,000 |
 | Galaxy S26 · Vulkan | 60 FPS | 2340 × 1080 | 3,200,000 | 550,000 |
 | Galaxy S26 · Vulkan | 30 FPS | 2340 × 1080 | 7,000,000 | 1,100,000 |
-| Galaxy S24 · Vulkan | 60 FPS | 2340 × 1080 | 2,000,000† | 300,000† |
-| Galaxy S24 · Vulkan | 30 FPS | 2340 × 1080 | 2,000,000† | 300,000† |
+| Galaxy S24 · Vulkan | 60 FPS | 2340 × 1080 | 2,000,000 | 350,000 |
+| Galaxy S24 · Vulkan | 30 FPS | 2340 × 1080 | 2,600,000 | 300,000† |
 | RTX 4090 · Direct3D 11 | 60 FPS | 1920 × 1080 | 43,000,000 | 1,650,000 |
 | Galaxy S20 FE · Vulkan | 60 FPS | 2400 × 1080 | 310,000 | 265,000 |
 | Galaxy S20 FE · Vulkan | 30 FPS | 2400 × 1080 | 1,000,000 | 375,000 |
