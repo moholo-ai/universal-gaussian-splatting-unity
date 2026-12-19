@@ -33,7 +33,9 @@ Shader "Hidden/Moholo/SplatPacked"
             #pragma multi_compile_local __ MOHOLO_INDEXED MOHOLO_TRIANGLE
             #pragma multi_compile_local __ MOHOLO_SHCOLOR
             #pragma multi_compile_local __ MOHOLO_PACKED_DEBUG
+            #pragma multi_compile_local __ MOHOLO_TRANSPARENCY
             #include "UnityCG.cginc"
+            #include "MoholoSplatTransparency.cginc"
 
             Texture2D<uint4> _SplatPositions; // packed A (the renderer binds it under the unpacked layout's names)
             Texture2D<uint4> _SplatColors;    // packed B
@@ -77,6 +79,9 @@ Shader "Hidden/Moholo/SplatPacked"
                 float4 pos : SV_POSITION;
                 float4 col : COLOR0;
                 float2 uv : TEXCOORD0;
+                #if defined(MOHOLO_TRANSPARENCY)
+                float4 screen : TEXCOORD1;
+                #endif
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -203,6 +208,9 @@ Shader "Hidden/Moholo/SplatPacked"
                 float2 quad = corner * extent;
                 float2 px = quad.x * r1 + quad.y * r2;
                 o.pos = float4(clip.xy + px * 2.0 / _ScreenParams.xy * clip.w, clip.zw);
+                #if defined(MOHOLO_TRANSPARENCY)
+                o.screen = SplatScreen(o.pos, depth, unity_StereoEyeIndex);
+                #endif
                 o.uv = quad;
 
             #if defined(MOHOLO_SHCOLOR)
@@ -224,6 +232,9 @@ Shader "Hidden/Moholo/SplatPacked"
 
             half4 frag(v2f i) : SV_Target
             {
+                #if defined(MOHOLO_TRANSPARENCY)
+                SelectSplatBand(i.screen);
+                #endif
                 float alpha = min(0.99, i.col.a * exp(-0.5 * dot(i.uv, i.uv)));
                 if (_SplatDiscard > 0.5 && alpha < _SplatCutoff) discard;
                 alpha = alpha < _SplatCutoff ? 0.0 : alpha;

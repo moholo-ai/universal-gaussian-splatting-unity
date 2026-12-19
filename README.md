@@ -2,7 +2,7 @@
 
 **Free, open-source Gaussian splatting for Unity 6.** Drop a capture into a scene or play an animated sequence with your own camera. Load PLY, SPLAT, KSPLAT, SPZ, SOG, glTF and OpenUSD. The MIT-licensed package uses Unity APIs and ships without native libraries.
 
-[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting-v2.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [All counts (CSV)](docs/devices/capacity.csv) · [Renderer comparison](docs/COMPARISON.md) · [WebXR](#immersive-webxr) · [File playback](docs/FILES.md) · [Recordings](#on-device-recordings) · [Add a file format](docs/PLUGINS.md)
+[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting-v2.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [All counts (CSV)](docs/devices/capacity.csv) · [Renderer comparison](docs/COMPARISON.md) · [WebXR](#immersive-webxr) · [File playback](docs/FILES.md) · [Recordings](#on-device-recordings) · [Glass and world-space UI (development)](docs/TRANSPARENCY.md) · [Add a file format](docs/PLUGINS.md)
 
 **1.0.0-pre.3** · [User guide](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.3) · [MIT License](LICENSE)
 

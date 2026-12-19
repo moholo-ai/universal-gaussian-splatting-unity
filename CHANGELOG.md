@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add opt-in per-pixel interleaving with transparent meshes, particle systems and world-space UI.
+
 - Add opt-in position streaming for animated sources with fixed attributes and a full-frame fallback.
 
 ## [1.0.0-pre.3] - 2026-12-18

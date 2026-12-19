@@ -100,6 +100,7 @@ namespace Moholo.UniversalGaussianSplatting.Editor
             {
                 G.Field(r, "target", bt);
                 G.Field(r, "renderQueueOffset", bt);
+                G.Field(r, "transparencySurfaces", bt);
                 G.Field(r, "indexedQuads", bt);
                 G.Field(r, "triangleSplats", bt);
                 G.Field(r, "discardBelowCutoff", bt);

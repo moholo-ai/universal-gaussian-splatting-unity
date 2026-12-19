@@ -334,6 +334,7 @@ namespace Moholo.UniversalGaussianSplatting
 
         sealed class CameraState
         {
+            public SurfacePass Surfaces;
             public RenderTexture GpuOrder;
             public bool GpuHasOrder;
             public Texture2D Order;
@@ -438,6 +439,7 @@ namespace Moholo.UniversalGaussianSplatting
             {
                 if (kv.Value.GpuOrder != null) { kv.Value.GpuOrder.Release(); Release(kv.Value.GpuOrder); }
                 // a sort still running writes into arrays it owns; only the texture needs freeing
+                kv.Value.Surfaces?.Dispose();
                 Release(kv.Value.Order);
                 ReleaseWebSort(kv.Value); ReleaseShColor(kv.Value);
             }
@@ -614,6 +616,7 @@ namespace Moholo.UniversalGaussianSplatting
                 if (!ReferenceEquals(_stale[i], null) && _cameras.TryGetValue(_stale[i], out s))
                 {
                     if (s.GpuOrder != null) { s.GpuOrder.Release(); Release(s.GpuOrder); }
+                    s.Surfaces?.Dispose();
                     Release(s.Order); ReleaseWebSort(s); ReleaseShColor(s); _cameras.Remove(_stale[i]);
                 }
             }
@@ -629,7 +632,7 @@ namespace Moholo.UniversalGaussianSplatting
                 // entries whose key object was destroyed cannot be removed by key lookup of a dead object in all cases
                 var dead = new List<Camera>();
                 foreach (var kv in _cameras) if (kv.Key == null) dead.Add(kv.Key);
-                foreach (var c in dead) { Release(_cameras[c].Order); ReleaseWebSort(_cameras[c]); ReleaseShColor(_cameras[c]); _cameras.Remove(c); }
+                foreach (var c in dead) { _cameras[c].Surfaces?.Dispose(); Release(_cameras[c].Order); ReleaseWebSort(_cameras[c]); ReleaseShColor(_cameras[c]); _cameras.Remove(c); }
             }
         }
 
@@ -782,17 +785,10 @@ namespace Moholo.UniversalGaussianSplatting
                 lightProbeUsage = LightProbeUsage.Off,
                 reflectionProbeUsage = ReflectionProbeUsage.Off,
             };
-            OffscreenActive = UseOffscreen(camera);
             GraphicsBuffer indices = QuadIndices(_count);
             SetIndexed(_material, indices != null);
             int drawn = mode == SplatSortMode.CpuCounting ? CpuDrawCount(st) : _count;
-            if (OffscreenActive) SubmitOffscreen(camera, _material, props, null, drawn * 6, indices);
-            else
-            {
-                RemoveLayerCommand(camera);
-                if (indices != null) Graphics.RenderPrimitivesIndexed(rp, MeshTopology.Triangles, indices, drawn * 6);
-                else Graphics.RenderPrimitives(rp, MeshTopology.Triangles, drawn * 6, 1);
-            }
+            DrawLayers(rp, indices, null, drawn * 6, 0);
             SubmitCount++;
         }
 
@@ -964,28 +960,13 @@ namespace Moholo.UniversalGaussianSplatting
                 lightProbeUsage = LightProbeUsage.Off, reflectionProbeUsage = ReflectionProbeUsage.Off,
             };
             // right after a sort the visible gaussians are a prefix of the order; with a reused order every slot is drawn
-            OffscreenActive = UseOffscreen(camera);
             // one triangle per gaussian (GpuDepthSorter.TriangleSplats) or a quad of two
             bool tri = v.Triangles;
             GraphicsBuffer indices = tri ? null : QuadIndices(drawCount);
             SetIndexed(drawMaterial, indices != null);
             if (tri) drawMaterial.EnableKeyword("MOHOLO_TRIANGLE"); else drawMaterial.DisableKeyword("MOHOLO_TRIANGLE");
             int verts = drawCount * (tri ? 3 : 6);
-            if (OffscreenActive) SubmitOffscreen(camera, drawMaterial, _viewProps, prefix ? _gpuSorter.DrawArgs : null, verts, indices);
-            else
-            {
-                RemoveLayerCommand(camera);
-                for (int rep = 0; rep <= RepeatDraw; rep++)
-                {
-                    if (indices != null)
-                    {
-                        if (prefix) Graphics.RenderPrimitivesIndexedIndirect(rp, MeshTopology.Triangles, indices, _gpuSorter.DrawArgs, 1);
-                        else Graphics.RenderPrimitivesIndexed(rp, MeshTopology.Triangles, indices, verts);
-                    }
-                    else if (prefix) Graphics.RenderPrimitivesIndirect(rp, MeshTopology.Triangles, _gpuSorter.DrawArgs, 1);
-                    else Graphics.RenderPrimitives(rp, MeshTopology.Triangles, verts, 1);
-                }
-            }
+            DrawLayers(rp, indices, prefix ? _gpuSorter.DrawArgs : null, verts, RepeatDraw);
             SubmitCount++;
             return true;
         }

@@ -24,7 +24,9 @@ Shader "Hidden/Moholo/Splat"
             #pragma multi_compile_instancing
             #pragma multi_compile_local __ MOHOLO_SH1 MOHOLO_SH2 MOHOLO_SH3
             #pragma multi_compile_local __ MOHOLO_INDEXED
+            #pragma multi_compile_local __ MOHOLO_TRANSPARENCY
             #include "UnityCG.cginc"
+            #include "MoholoSplatTransparency.cginc"
 
             Texture2D<float4> _SplatPositions;
             Texture2D<float4> _SplatScales;
@@ -66,6 +68,9 @@ Shader "Hidden/Moholo/Splat"
                 float4 pos : SV_POSITION;
                 float4 col : COLOR0;
                 float2 uv : TEXCOORD0;
+                #if defined(MOHOLO_TRANSPARENCY)
+                float4 screen : TEXCOORD1;
+                #endif
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -247,6 +252,9 @@ Shader "Hidden/Moholo/Splat"
                 float2 px = quad.x * r1 + quad.y * r2;
                 if (_SplatDebug > 4.5) px *= (5.0 - _SplatDebug); // diagnostics: real vertex work and positions, zero-area quads
                 o.pos = float4(clip.xy + px * 2.0 / _ScreenParams.xy * clip.w, clip.zw);
+                #if defined(MOHOLO_TRANSPARENCY)
+                o.screen = SplatScreen(o.pos, depth, unity_StereoEyeIndex);
+                #endif
                 o.uv = quad;
 
                 float3 camObj = mul(_WorldToSplat, float4(_WorldSpaceCameraPos, 1.0)).xyz;
@@ -260,6 +268,9 @@ Shader "Hidden/Moholo/Splat"
 
             half4 frag(v2f i) : SV_Target
             {
+                #if defined(MOHOLO_TRANSPARENCY)
+                SelectSplatBand(i.screen);
+                #endif
                 float alpha = min(0.99, i.col.a * exp(-0.5 * dot(i.uv, i.uv)));
                 // Below the visibility threshold the fragment must contribute nothing. Writing zero through the
                 // premultiplied blend is exactly that, and avoids discard, which is slow on tile-based GPUs.

@@ -24,7 +24,9 @@ Shader "Hidden/Moholo/SplatViewDraw"
             #pragma multi_compile_local __ MOHOLO_ORDER_TEXTURE
             #pragma multi_compile_local __ MOHOLO_INDEXED MOHOLO_TRIANGLE
             #pragma multi_compile_local __ MOHOLO_VIEW_PARTS
+            #pragma multi_compile_local __ MOHOLO_TRANSPARENCY
             #include "UnityCG.cginc"
+            #include "MoholoSplatTransparency.cginc"
 
             struct ViewSplat
             {
@@ -71,6 +73,9 @@ Shader "Hidden/Moholo/SplatViewDraw"
                 float4 pos : SV_POSITION;
                 float4 col : COLOR0;
                 float2 uv : TEXCOORD0;
+                #if defined(MOHOLO_TRANSPARENCY)
+                float4 screen : TEXCOORD1;
+                #endif
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -124,6 +129,9 @@ Shader "Hidden/Moholo/SplatViewDraw"
                 // the axes were computed for an upright projection; a flipped target mirrors them
                 px.y *= UNITY_MATRIX_P[1][1] < 0.0 ? -1.0 : 1.0;
                 o.pos = float4(clip.xy + px * 2.0 / _SplatScreen.xy * clip.w, clip.zw);
+                #if defined(MOHOLO_TRANSPARENCY)
+                o.screen = SplatScreen(o.pos, -s.view.z, unity_StereoEyeIndex);
+                #endif
                 o.uv = quad * s.extent;
                 float2 rg = Half2(s.color0), ba = Half2(s.color1);
                 o.col = float4(rg, ba);
@@ -132,6 +140,9 @@ Shader "Hidden/Moholo/SplatViewDraw"
 
             half4 frag(v2f i) : SV_Target
             {
+                #if defined(MOHOLO_TRANSPARENCY)
+                SelectSplatBand(i.screen);
+                #endif
                 float alpha = min(0.99, i.col.a * exp(-0.5 * dot(i.uv, i.uv)));
                 // below the cut-off a fragment adds nothing: dropping it (when asked) saves the blend, the picture is the same
                 if (_SplatDiscard > 0.5 && alpha < _SplatCutoff) discard;

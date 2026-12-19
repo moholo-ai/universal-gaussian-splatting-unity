@@ -10,6 +10,8 @@
     "autoReferenced": true,
     "defineConstraints": [],
     "versionDefines": [
+    { "name": "com.unity.modules.ui", "expression": "1.0.0", "define": "MOHOLO_UI_MODULE" },
+    { "name": "com.unity.modules.particlesystem", "expression": "1.0.0", "define": "MOHOLO_PARTICLE_MODULE" },
         { "name": "com.unity.modules.vr", "expression": "1.0.0", "define": "MOHOLO_VR_MODULE" },
         { "name": "com.unity.modules.xr", "expression": "1.0.0", "define": "MOHOLO_XR_MODULE" },
         { "name": "Unity", "expression": "[6000.0.85f1,6000.1.0a1)", "define": "MOHOLO_DYNAMIC_RESOLUTION_QUERY" }

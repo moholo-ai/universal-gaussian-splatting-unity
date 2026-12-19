@@ -95,6 +95,22 @@ its settings are kept. Scripts that name `GaussianSplatRenderer` need the new na
 | `threadedSort`, `sortBits` | Sort on worker threads; depth bins as a power of two. |
 | `CoreBounds` | Bounds of the bulk of the scene - use it to place a camera. |
 
+### Transparent surfaces
+
+Open **Drawing → Transparency Surfaces** and add the transforms of the transparent meshes, particle systems or world-space UI rectangles that intersect your splats. Leave the list empty for normal rendering. In code, assign the same transforms on the renderer.
+
+```csharp
+player.Renderer.transparencySurfaces = new Transform[] { glass, labelRect };
+```
+
+For one pane use its normal transparent material at queue 3000. For overlapping panes, set the far pane to 3000 and the near pane to 3010. Order the queues from back to front. The order of transforms in the list does not matter. The renderer supports up to four different queues in 2502–3999, with at least one free queue between them. Invalid queue combinations fall back to normal sorting.
+
+Each selected queue contributes one visible surface depth per pixel. UGS draws the parts of each projected Gaussian behind and in front of that surface in separate passes. Overlapping surfaces at the same queue share the nearest depth. If the order of two panes changes with the camera, their queues must change too. Use ordinary transparent sorting settings on the selected objects. Opaque scene depth still applies.
+
+- Meshes use their geometry. Skinned meshes and particle systems require a snapshot each frame. Particle trails, custom vertex displacement, refraction and shader-defined depth are outside this mode.
+- Use a RectTransform on a world-space canvas for labels and panels. Screen Space Overlay stays with Unity's UI system.
+- Active surfaces force direct drawing and take precedence over Render Queue Offset. Each additional queue adds another splat draw and a depth texture region per eye. This requires a single-channel float render target. Measure on your target device before enabling it in a large scene.
+
 ### Performance options and platform defaults
 Every performance option is a setting of the component (Inspector, or `Renderer.<field>` from code) and defaults to
 **Auto** (`-1` / `0` where the setting is a number). Auto takes the best known value for the device the player runs on,
