@@ -41,7 +41,7 @@ We tested the Quick Start knot in Unity 6.3. Native passthrough used a 1.0.0-pre
 | Quest Pro · Vulkan | 72 FPS | 1440 × 1200 per eye | 30,000 | 25,000 |
 | Galaxy S24 · Vulkan | 60 FPS | 2340 × 1080 | ≥2,000,000 | ≥300,000 |
 | Galaxy S24 · Vulkan | 30 FPS | 2340 × 1080 | ≥2,000,000 | ≥300,000 |
-| Galaxy S20 FE · Vulkan | 60 FPS | 2400 × 1080 | 300,000 | 250,000 |
+| Galaxy S20 FE · Vulkan | 60 FPS | 2400 × 1080 | 310,000 | 265,000 |
 | Galaxy S20 FE · Vulkan | 30 FPS | 2400 × 1080 | 1,000,000 | 375,000 |
 | iPhone 14 · Safari WebGL 2 | 60 FPS | 960 × 540 | 530,000 | 150,000 |
 | iPhone 14 · Safari WebGL 2 | 30 FPS | 960 × 540 | 930,000 | 360,000 |

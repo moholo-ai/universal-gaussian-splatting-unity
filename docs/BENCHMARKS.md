@@ -121,8 +121,10 @@ The SM-G780G ran Android 13 on an Adreno 650. The ARM64 Vulkan player used a sin
 
 | Target | Static | Dynamic | First higher count that missed, static / dynamic |
 | --- | --- | --- | --- |
-| 60 FPS | [300,000](devices/galaxy-s20-fe-static-60-300000.png) | 250,000 · [A](devices/galaxy-s20-fe-dynamic-60-250000.png) / [B](devices/galaxy-s20-fe-dynamic-60-250000-b.png) | 350,000 / 300,000 |
+| 60 FPS | [310,000](devices/galaxy-s20-fe-fine-static-60-310000.png) | 265,000 · [A](devices/galaxy-s20-fe-fine-dynamic-60-265000.png) / [B](devices/galaxy-s20-fe-fine-dynamic-60-265000-b.png) | 315,000 / 270,000 |
 | 30 FPS | [1,000,000](devices/galaxy-s20-fe-higher-static-30-1000000.png) | 375,000 · [A](devices/galaxy-s20-fe-higher-dynamic-30-375000.png) / [B](devices/galaxy-s20-fe-higher-dynamic-30-375000-b.png) | 1,025,000 / 400,000 |
+
+The first 60 FPS run confirmed [300,000 static](devices/galaxy-s20-fe-static-60-300000.png) and 250,000 dynamic ([A](devices/galaxy-s20-fe-dynamic-60-250000.png) and [B](devices/galaxy-s20-fe-dynamic-60-250000-b.png)). A [finer search](devices/galaxy-s20-fe-fine.csv) in steps of 5,000 confirmed 310,000 static and 265,000 dynamic. The animation advanced on all 884 measured frames.
 
 The first 30 FPS run reached its dynamic ceiling of 300,000. An [extended search](devices/galaxy-s20-fe-higher.csv) in steps of 25,000 confirmed 375,000 with a new pose on all 443 measured frames. Short probes passed as high as 475,000. Those higher counts missed the 15-second confirmation.
 

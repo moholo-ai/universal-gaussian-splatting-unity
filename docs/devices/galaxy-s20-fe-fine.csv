@@ -1,0 +1,12 @@
+hz,dyn,n,seconds,frames,fps,median,p95,late,changed,submitted,sorts,sort,view,interruptions,errors,pass,confirm
+60,False,315000,3.016,146,48.406,17.971,26.140,40,0,146,128,CpuCounting,True,0,0,False,False
+60,False,290000,3.015,178,59.046,16.941,17.618,0,0,178,160,CpuCounting,True,0,0,True,False
+60,False,300000,3.015,178,59.046,16.951,17.705,0,0,178,160,CpuCounting,True,0,0,True,False
+60,False,305000,3.003,177,58.948,16.888,18.250,0,0,177,159,CpuCounting,True,0,0,True,False
+60,False,310000,3.014,178,59.051,16.891,17.841,0,0,178,160,CpuCounting,True,0,0,True,False
+60,False,310000,15.004,886,59.051,16.919,17.879,0,0,886,811,CpuCounting,True,0,0,True,True
+60,True,265000,3.017,178,59.006,16.984,18.647,0,178,178,177,CpuCounting,True,0,0,True,False
+60,True,290000,3.006,169,56.218,17.043,25.442,13,169,169,169,CpuCounting,True,0,0,False,False
+60,True,275000,3.008,175,58.187,16.934,19.393,5,175,175,175,CpuCounting,True,0,0,False,False
+60,True,270000,3.006,176,58.552,16.914,18.871,3,176,176,175,CpuCounting,True,0,0,False,False
+60,True,265000,15.001,884,58.931,16.920,18.372,2,884,884,880,CpuCounting,True,0,0,True,True
