@@ -64,7 +64,7 @@ Quest Pro used 75% render scale. The full-resolution test missed the target even
 
 ### When playback includes file reads
 
-With a new file per frame, the Galaxy S24 reached 60,000 each for PLY, SPLAT and SPZ sequences at both phone targets. Quest Pro passed at 25,000 Gaussians for both PLY and SPLAT at 72 Hz. The Galaxy S20 FE passed at 60,000 for those sequences at 30 FPS and 10,000 at 60 FPS. The [file benchmarks](docs/FILES.md) include SPZ, SPLATV, read and decode times, first submission, frame timing and captures. These short tests used a separate count grid.
+With a new file per frame, the Galaxy S24 and S26 both confirmed 60,000 Gaussians for PLY, SPLAT and SPZ sequences at 60 and 30 FPS. This was the largest sequence size tested. On the S26, a 60,000-Gaussian PLY took 2.64 ms to read and 7.22 ms to decode in separate median timings. Opening it through the player took 49.35 ms to reach the first draw submission at the 60 FPS target. Quest Pro passed at 25,000 Gaussians for both PLY and SPLAT at 72 Hz. The Galaxy S20 FE passed at 60,000 for those sequences at 30 FPS and 10,000 at 60 FPS. The [file benchmarks](docs/FILES.md) include SPZ, SPLATV, read and decode times, first submission, frame timing and captures. These short tests used a separate count grid.
 
 ### Desktop comparison
 
@@ -74,13 +74,13 @@ At one million static Gaussians with an orbiting camera, Universal Gaussian Spla
 
 Select a preview to download the MP4. The phones and Windows show 179,630 static and 33,200 animated Gaussians. Quest 3 shows 85,000 static and 17,600 animated Gaussians in the right eye. The [recordings](docs/CANYON.md#device-recordings) run separately from the timing tests.
 
-| Quest 3 | Windows |
-| --- | --- |
-| [![Quest 3 recording](docs/devices/quest-3-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-smooth.mp4) | [![Windows recording](docs/devices/windows-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/windows-canyon.mp4) |
-
-| Galaxy S20 FE | Galaxy S24 | iPhone 14 · Safari |
+| Quest 3 | iPhone 14 · Safari | Windows |
 | --- | --- | --- |
-| [![Galaxy S20 FE recording](docs/devices/galaxy-s20-fe-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s20-fe-canyon.mp4) | [![Galaxy S24 recording](docs/devices/galaxy-s24-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s24-canyon.mp4) | [![iPhone 14 · Safari recording](docs/devices/iphone-14-safari-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/iphone-14-safari-canyon.mp4) |
+| [![Quest 3 recording](docs/devices/quest-3-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-smooth.mp4) | [![iPhone 14 · Safari recording](docs/devices/iphone-14-safari-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/iphone-14-safari-canyon.mp4) | [![Windows recording](docs/devices/windows-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/windows-canyon.mp4) |
+
+| Galaxy S20 FE | Galaxy S24 | Galaxy S26 |
+| --- | --- | --- |
+| [![Galaxy S20 FE recording](docs/devices/galaxy-s20-fe-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s20-fe-canyon.mp4) | [![Galaxy S24 recording](docs/devices/galaxy-s24-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s24-canyon.mp4) | [![Galaxy S26 recording](docs/devices/galaxy-s26-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s26-canyon.mp4) |
 
 ## Bring your own data
 
