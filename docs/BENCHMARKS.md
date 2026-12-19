@@ -8,6 +8,7 @@ The benchmark asks how many degree-zero Gaussians a device can load and draw at 
 | --- | --- | --- |
 | Quest 3 | 72 | Native multiview measurements below |
 | Quest Pro | 72 | Native multiview measurements at two resolutions below |
+| RTX 4090 | 60 | Native Direct3D 11, [file playback](FILES.md) and [renderer comparison](COMPARISON.md) |
 | Galaxy S20 FE | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | Galaxy S24 | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | iPhone 14 | 30 and 60 | Safari WebGL 2 at 960 × 540 |
@@ -110,6 +111,16 @@ Setting Unity's `XRSettings.eyeTextureResolutionScale` to 0.75 gave **1440 × 12
 | Static | [Full size](devices/quest-pro-s75-static-72-30000-left.png) | [Full size](devices/quest-pro-s75-static-72-30000-right.png) |
 | Dynamic A | [Full size](devices/quest-pro-s75-dynamic-72-25000-left.png) | [Full size](devices/quest-pro-s75-dynamic-72-25000-right.png) |
 | Dynamic B | [Full size](devices/quest-pro-s75-dynamic-72-25000-b-left.png) | [Full size](devices/quest-pro-s75-dynamic-72-25000-b-right.png) |
+
+### Windows on RTX 4090
+
+The Unity 6000.3.8f1 standalone player rendered to a 1920 × 1080 offscreen target on Windows using Direct3D 11 and GPU radix sorting. Unity reported the GPU view pass active for the large static scenes and inactive for the dynamic counts. The player ran uncapped with VSync off. The 60 FPS target applies to application throughput and frame timing. Each count ran for 15 seconds after warm-up. The search used steps of 1,000,000 static and 250,000 dynamic Gaussians, then refined the dynamic search in steps of 50,000.
+
+| Target | Static | Dynamic | Next miss, static / dynamic |
+| --- | ---: | ---: | ---: |
+| 60 FPS | [43,000,000](devices/rtx-4090-static-60-43000000.png) | 1,650,000 · [A](devices/rtx-4090-dynamic-60-1650000.png) / [B](devices/rtx-4090-dynamic-60-1650000-b.png) | 44,000,000 / 1,700,000 |
+
+[Raw measurements](devices/rtx-4090.csv) · [File playback](FILES.md) · [Separate comparison in Vulkan](COMPARISON.md)
 
 ### Galaxy S20 FE on Android
 
