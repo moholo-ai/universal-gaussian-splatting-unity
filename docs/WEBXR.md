@@ -7,18 +7,20 @@ Unity 6000.3.8f1 rendered the [same static and animated knot](BENCHMARKS.md) in 
 | Device | Target | Pixels per eye | Highest static | Highest dynamic | Next tested count that missed, static / dynamic |
 | --- | ---: | --- | ---: | ---: | --- |
 | [Quest 3](devices/webxr-quest-3.csv) | 72 FPS | 1680 × 1760 | 50,000 | 25,000 | 60,000 / 30,000 |
-| [Quest Pro](devices/webxr-quest-pro-full.csv) | 72 FPS | 1440 × 1584 | No pass | No pass | 1,000 minimum |
 | [Quest Pro at 65% scale](devices/webxr-quest-pro.csv) | 72 FPS | 935 × 1029 | 40,000 | 15,000 | 50,000 / 20,000 |
 | [Galaxy S20 FE](devices/webxr-galaxy-s20-fe.csv) | 60 FPS | 809 × 755 | 130,000 | 15,000 | 150,000 / 20,000 |
-| [Galaxy S20 FE](devices/webxr-galaxy-s20-fe.csv) | 30 FPS | 809 × 755 | 300,000 | ≥150,000 | 350,000 / dynamic grid ended |
-| [Galaxy S24](devices/webxr-galaxy-s24.csv) | 60 FPS | 818 × 755 | No pass | No pass | 1,000 minimum |
-| [Galaxy S24](devices/webxr-galaxy-s24.csv) | 30 FPS | 818 × 755 | ≥350,000 | ≥150,000 | Both grid ceilings |
+| [Galaxy S20 FE](devices/webxr-galaxy-s20-fe.csv) | 30 FPS | 809 × 755 | 300,000 | 150,000† | 350,000 / dynamic grid ended |
+| [Galaxy S24](devices/webxr-galaxy-s24.csv) | 30 FPS | 818 × 755 | 350,000† | 150,000† | Both grid ceilings |
 
-**How to read the results.** The first pass uses three-second probes. Each reported count must pass three six-second windows with at least 98% of the target rate and no more than 2% of intervals above 1.5 frame budgets. Require two submissions for each application frame, zero new Unity errors and a fresh source pose every dynamic frame. The headset sessions requested and reported 72 Hz. The phone sessions ran uncapped and were evaluated against each timing threshold. On the S24, late frames prevented a 60 FPS pass even at the low end. Higher screen coverage can substantially change the results.
+**†** marks the largest count tested. Only confirmed counts appear in the table.
+
+**How to read the results.** The first pass uses three-second probes. Each reported count must pass three six-second windows with at least 98% of the target rate and no more than 2% of intervals above 1.5 frame budgets. Require two submissions for each application frame, zero new Unity errors and a fresh source pose every dynamic frame. The headset sessions requested and reported 72 Hz. The phone sessions ran uncapped and were evaluated against each timing threshold. Higher screen coverage can substantially change the results.
 
 The Galaxy S20 FE ran Chrome 159 on an Adreno 650. A startup timer expired while waiting for permission. Timing began after the browser entered immersive VR and Unity reported two eye views. The browser reported emulated position and the two views had separate eye origins. Each confirmed window submitted two views per frame.
 
 **S20 FE repeat.** The first 30 FPS run confirmed 150,000 dynamic Gaussians at the top of its grid. A [second run with a higher ceiling](devices/webxr-galaxy-s20-fe-repeat.csv) missed at 200,000 and 150,000. It confirmed 130,000 in three windows ([pose A](devices/webxr-galaxy-s20-fe-repeat-dynamic-30-130000.png) and [pose B](devices/webxr-galaxy-s20-fe-repeat-dynamic-30-130000-b.png)). Two setup attempts with AR cameras selected for VR produced no measurements. The repeat used the corrected VR cameras.
+
+At 1,000 Gaussians, the [S24 browser](devices/webxr-galaxy-s24.csv) exceeded the 25 ms limit on 15 of 181 static intervals and 15 of 180 dynamic intervals. Both exceeded the 2% allowance at 60 FPS. The [full-resolution Quest Pro trials](devices/webxr-quest-pro-full.csv) also missed their timing criteria.
 
 At 65% scale, the Quest Pro session briefly lost visibility during exploratory probes. The final confirmation windows ran after visibility returned. Captures are stereo WebGL layer readbacks after timing. Some reads encountered a pre-existing GL error flag before the copy. The readbacks below returned no error and produced visible content. The headset compositor and lens images are outside the scope of these checks.
 

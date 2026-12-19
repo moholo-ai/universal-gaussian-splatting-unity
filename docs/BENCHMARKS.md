@@ -10,13 +10,9 @@ The benchmark asks how many degree-zero Gaussians a device can load and draw at 
 | Quest Pro | 72 | Native multiview measurements at two resolutions below |
 | Galaxy S20 FE | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | Galaxy S24 | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
-| Galaxy S9 | 30 and 60 | Unmeasured |
-| Galaxy S8 | 30 and 60 | Unmeasured |
-| iPhone 11 | 30 and 60 | Unmeasured |
 | iPhone 14 | 30 and 60 | Safari WebGL 2 at 960 × 540 |
-| HoloLens 2 | 60 | Unmeasured |
 
-The HoloLens target follows [Microsoft’s hologram stability guidance](https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/hologram-stability). Unmeasured devices have no verified capacity yet. For phones, test the two targets separately at the same resolution. Do not extrapolate a 30 FPS count by doubling a 60 FPS result.
+For phones, test the two targets separately at the same resolution. Do not extrapolate a 30 FPS count by doubling a 60 FPS result.
 
 The Quest results use native Unity players. The Safari results use a single WebGL canvas. See [WebXR and passthrough](WEBXR.md) for the separate browser and mixed reality tests.
 
