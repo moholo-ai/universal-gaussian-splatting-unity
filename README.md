@@ -55,12 +55,14 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | --- | ---: | --- | ---: | ---: |
 | Quest 3 | 72 FPS | 1680 × 1760 | 50,000 | 25,000 |
 | Quest Pro | 72 FPS | 935 × 1029 | 40,000 | 15,000 |
+| iPhone 14 · Safari + WebXR polyfill | 60 FPS | 633 × 585 | 75,000 | 60,000 |
+| iPhone 14 · Safari + WebXR polyfill | 30 FPS | 633 × 585 | 500,000 | 250,000 |
 | Galaxy S20 FE | 60 FPS | 809 × 755 | 130,000 | 15,000 |
 | Galaxy S20 FE | 30 FPS | 809 × 755 | 300,000 | 150,000† |
 | Galaxy S26 | 30 FPS | 818 × 755 | 600,000 | 200,000 |
 | Galaxy S24 | 30 FPS | 818 × 755 | 350,000† | 150,000† |
 
-[WebXR data and passthrough recordings](docs/WEBXR.md)
+[WebXR data and passthrough recordings](docs/WEBXR.md) · [iPhone stereo clip](docs/devices/webxr-iphone-14-polyfill-10000.gif)
 
 ### UGS position streaming · development build
 
@@ -68,7 +70,7 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | --- | ---: | ---: | ---: | ---: |
 | Animated Gaussians | 60 FPS | 1920 × 1080 | 1,650,000 | 4,000,000 |
 
-[Measurements and captures](docs/BENCHMARKS.md#position-streaming-on-rtx-4090) · [Source API](docs/PLUGINS.md#streaming-positions)
+[Measurements and captures](docs/BENCHMARKS.md#position-streaming-on-rtx-4090) · [4,000,000 in motion](docs/devices/rtx-4090-positions-4000000.gif) · [Source API](docs/PLUGINS.md#streaming-positions)
 
 ### Desktop comparison
 

@@ -8,6 +8,8 @@ Unity 6000.3.8f1 rendered the [same static and animated knot](BENCHMARKS.md) in 
 | --- | ---: | --- | ---: | ---: | --- |
 | [Quest 3](devices/webxr-quest-3.csv) | 72 FPS | 1680 × 1760 | 50,000 | 25,000 | 60,000 / 30,000 |
 | [Quest Pro at 65% scale](devices/webxr-quest-pro.csv) | 72 FPS | 935 × 1029 | 40,000 | 15,000 | 50,000 / 20,000 |
+| [iPhone 14 · Safari + WebXR polyfill](devices/webxr-iphone-14-polyfill.csv) | 60 FPS | 633 × 585 | 75,000 | 60,000 | 90,000 / 75,000 |
+| [iPhone 14 · Safari + WebXR polyfill](devices/webxr-iphone-14-polyfill.csv) | 30 FPS | 633 × 585 | 500,000 | 250,000 | 600,000 / 300,000 |
 | [Galaxy S20 FE](devices/webxr-galaxy-s20-fe.csv) | 60 FPS | 809 × 755 | 130,000 | 15,000 | 150,000 / 20,000 |
 | [Galaxy S20 FE](devices/webxr-galaxy-s20-fe.csv) | 30 FPS | 809 × 755 | 300,000 | 150,000† | 350,000 / dynamic grid ended |
 | [Galaxy S26](devices/webxr-galaxy-s26.csv) | 30 FPS | 818 × 755 | 600,000 | 200,000 | 700,000 / 225,000 |
@@ -27,16 +29,24 @@ At 1,000 Gaussians, the [S24 browser](devices/webxr-galaxy-s24.csv) exceeded the
 
 At 65% scale, the Quest Pro session briefly lost visibility during exploratory probes. The final confirmation windows ran after visibility returned. Captures are stereo WebGL layer readbacks after timing. Some reads encountered a pre-existing GL error flag before the copy. The readbacks below returned no error and produced visible content. The headset compositor and lens images are outside the scope of these checks.
 
-[iPhone 14 single-view Safari measurements](BENCHMARKS.md)
+The iPhone 14 ran Safari 18.3 on iOS 18.3.1 with the [WebXR sample polyfill](https://github.com/immersive-web/webxr-samples/blob/main/immersive-vr-session.html) in Cardboard mode. The local test disabled the optional video wake lock. Unity rendered two views 0.06 m apart in a 1266 × 585 layer. The timing and captures cover the application layer only. Native immersive sessions, headset tracking and passthrough are outside this measurement. [Single-view WebGL results](BENCHMARKS.md#iphone-14-in-safari)
 
 | Device | Static | Dynamic |
 | --- | --- | --- |
 | Quest 3 | [50,000](devices/webxr-quest-3-static-72-50000.png) | 25,000 · [A](devices/webxr-quest-3-dynamic-72-25000.png) / [B](devices/webxr-quest-3-dynamic-72-25000-b.png) |
 | Quest Pro | [40,000](devices/webxr-quest-pro-static-72-40000.png) | 15,000 · [A](devices/webxr-quest-pro-dynamic-72-15000.png) / [B](devices/webxr-quest-pro-dynamic-72-15000-b.png) |
+| iPhone 14 · polyfill · 60 FPS | [75,000](devices/webxr-iphone-14-polyfill-static-60-75000.png) | 60,000 · [A](devices/webxr-iphone-14-polyfill-dynamic-60-60000.png) / [B](devices/webxr-iphone-14-polyfill-dynamic-60-60000-b.png) |
+| iPhone 14 · polyfill · 30 FPS | [500,000](devices/webxr-iphone-14-polyfill-static-30-500000.png) | 250,000 · [A](devices/webxr-iphone-14-polyfill-dynamic-30-250000.png) / [B](devices/webxr-iphone-14-polyfill-dynamic-30-250000-b.png) |
 | Galaxy S20 FE · 60 FPS | [130,000](devices/webxr-galaxy-s20-fe-static-60-130000.png) | 15,000 · [A](devices/webxr-galaxy-s20-fe-dynamic-60-15000.png) / [B](devices/webxr-galaxy-s20-fe-dynamic-60-15000-b.png) |
 | Galaxy S20 FE · 30 FPS | [300,000](devices/webxr-galaxy-s20-fe-static-30-300000.png) | 150,000 · [A](devices/webxr-galaxy-s20-fe-dynamic-30-150000.png) / [B](devices/webxr-galaxy-s20-fe-dynamic-30-150000-b.png) |
 | Galaxy S26 · 30 FPS | [600,000](devices/webxr-galaxy-s26-static-30-600000.png) | 200,000 · [A](devices/webxr-galaxy-s26-dynamic-30-200000.png) / [B](devices/webxr-galaxy-s26-dynamic-30-200000-b.png) |
 | Galaxy S24 | [350,000](devices/webxr-galaxy-s24-static-30-350000.png) | 150,000 · [A](devices/webxr-galaxy-s24-dynamic-30-150000.png) / [B](devices/webxr-galaxy-s24-dynamic-30-150000-b.png) |
+
+### iPhone 14 stereo recording
+
+This separate Safari polyfill run captured 36 stereo frames of 10,000 moving Gaussians at about 10 samples per second. The links in the table above show the higher counts from the timed runs.
+
+![iPhone 14 stereo frames from Safari with the WebXR polyfill](devices/webxr-iphone-14-polyfill-10000.gif)
 
 ## Quest 3 passthrough
 

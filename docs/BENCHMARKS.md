@@ -138,6 +138,10 @@ At 4,000,000 Gaussians, the position stream submitted 903 frames in 15 seconds w
 
 For this degree-zero scene the upload falls from 40 to 12 bytes per Gaussian after the first frame. UGS reuses immutable attributes and caches bounds for repeated position arrays. It expands XYZ on the GPU. Direct3D 11 rotates three upload buffers to avoid writing to an in-flight buffer. At 4,000,000 Gaussians those buffers and the extra float texture require about 208 MB in total. A stream with changing appearance or topology still needs full uploads.
 
+This separate capture shows 48 successive poses at 4,000,000 Gaussians. The GIF plays at 20 frames per second.
+
+![Four million animated Gaussians using UGS position streaming on RTX 4090](devices/rtx-4090-positions-4000000.gif)
+
 ### Galaxy S20 FE on Android
 
 The SM-G780G ran Android 13 on an Adreno 650. The ARM64 Vulkan player used a single 2400 × 1080 view, CPU counting sort and the GPU view pass. As on iPhone, a passing probe needed a 15-second confirmation. See the [search and confirmation windows](devices/galaxy-s20-fe.csv) and [separate file tests](FILES.md).
