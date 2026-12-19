@@ -8,7 +8,7 @@ The benchmark asks how many degree-zero Gaussians a device can load and draw at 
 | --- | --- | --- |
 | Quest 3 | 72 | Native multiview measurements below |
 | Quest Pro | 72 | Native multiview measurements at two resolutions below |
-| Galaxy S20 FE | 30 and 60 | Native Vulkan and [file playback](FILES.md) |
+| Galaxy S20 FE | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | Galaxy S24 | 30 and 60 | Native Vulkan, [file playback](FILES.md) and [WebXR](WEBXR.md) |
 | Galaxy S9 | 30 and 60 | Unmeasured |
 | Galaxy S8 | 30 and 60 | Unmeasured |
@@ -122,7 +122,9 @@ The SM-G780G ran Android 13 on an Adreno 650. The ARM64 Vulkan player used a sin
 | Target | Static | Dynamic | First higher count that missed, static / dynamic |
 | --- | --- | --- | --- |
 | 60 FPS | [300,000](devices/galaxy-s20-fe-static-60-300000.png) | 250,000 · [A](devices/galaxy-s20-fe-dynamic-60-250000.png) / [B](devices/galaxy-s20-fe-dynamic-60-250000-b.png) | 350,000 / 300,000 |
-| 30 FPS | [1,000,000](devices/galaxy-s20-fe-static-30-1000000.png) | 300,000 · [A](devices/galaxy-s20-fe-dynamic-30-300000.png) / [B](devices/galaxy-s20-fe-dynamic-30-300000-b.png) | 1,200,000 / animation grid ended |
+| 30 FPS | [1,000,000](devices/galaxy-s20-fe-higher-static-30-1000000.png) | 375,000 · [A](devices/galaxy-s20-fe-higher-dynamic-30-375000.png) / [B](devices/galaxy-s20-fe-higher-dynamic-30-375000-b.png) | 1,025,000 / 400,000 |
+
+The first 30 FPS run reached its dynamic ceiling of 300,000. An [extended search](devices/galaxy-s20-fe-higher.csv) in steps of 25,000 confirmed 375,000 with a new pose on all 443 measured frames. Short probes passed as high as 475,000. Those higher counts missed the 15-second confirmation.
 
 See [WebXR](WEBXR.md) for browser tests.
 

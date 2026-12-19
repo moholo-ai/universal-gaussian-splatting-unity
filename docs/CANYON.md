@@ -18,7 +18,13 @@ The environment is a single SPLAT file. The dancer uses 90 numbered SPLAT files,
 
 The camera can sit inside the background bounds. Automatic transparent sorting can then draw the rocks over the person. The scene sets the background renderer’s `renderQueueOffset` to −1 and the foreground’s to +1. This approach assumes that the foreground stays in front. Intersecting objects require a shared depth order. On WebGL the scene also uses synchronous sorting for the static backdrop.
 
-The device recordings sample rendered frames outside the capacity tests. Encoding those frames affects playback speed. Use the benchmark tables for timing. The stereo recordings show one eye before lens distortion.
+## Device recordings
+
+The [16-second overview](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting.mp4) uses cropped excerpts from real device recordings. The [full previews](../README.md#on-device-recordings) link to the individual videos. Recording can affect playback speed. The [capacity tests](BENCHMARKS.md) ran separately.
+
+The [Quest 3 retake](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-smooth.mp4) uses 85,000 static and 17,600 animated Gaussians. The recorder sampled the right eye before lens distortion, held the camera still and deferred JPEG encoding until the capture ended. The video contains one continuous pass through the animation, with a maximum source gap of 47 ms. Replay returns to the starting pose.
+
+The original Quest 3 and Quest Pro videos in the release had long gaps between captured frames. We kept the original files for reference and excluded them from the previews.
 
 ## Credits
 

@@ -1,6 +1,8 @@
 # Universal Gaussian Splatting for Unity
 
-Open a Gaussian capture, drop it into a Unity 6 scene and view it through your own camera. One component handles file loading, playback, masks and render settings. The package uses Unity APIs and ships without native libraries.
+**Free, open-source Gaussian splatting for Unity 6.** Drop a capture into a scene or play an animated sequence with your own camera. Load PLY, SPLAT, KSPLAT, SPZ, SOG, glTF and OpenUSD. The MIT-licensed package uses Unity APIs and ships without native libraries.
+
+[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting.mp4) · [See device benchmarks](#how-many-gaussians-fit-in-a-frame) · [Add a file format](docs/PLUGINS.md)
 
 **1.0.0-pre.3** · [User guide](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.3) · [MIT License](LICENSE)
 
@@ -9,6 +11,8 @@ Open a Gaussian capture, drop it into a Unity 6 scene and view it through your o
 **[Download the Unity 6 demo project](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/Canyon-Unity6.zip)** · [Import the three scenes](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/Canyon.unitypackage) · [Watch all three scenes](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/windows-all-scenes.mp4) · [Controls and data](docs/CANYON.md)
 
 Explore a static canyon, play a 90-frame SPLAT sequence or orbit the dancer and step through poses. The complete project includes the package. For the scene-only download, install the package first.
+
+Tried the demo? [Share a device report](https://github.com/moholo-ai/universal-gaussian-splatting-unity/issues/new?template=device-report.md) with your hardware, Unity version and what you saw.
 
 ## Install with Unity Package Manager
 
@@ -38,7 +42,7 @@ We tested the Quick Start knot in Unity 6.3. Native passthrough used a 1.0.0-pre
 | Galaxy S24 · Vulkan | 60 FPS | 2340 × 1080 | ≥2,000,000 | ≥300,000 |
 | Galaxy S24 · Vulkan | 30 FPS | 2340 × 1080 | ≥2,000,000 | ≥300,000 |
 | Galaxy S20 FE · Vulkan | 60 FPS | 2400 × 1080 | 300,000 | 250,000 |
-| Galaxy S20 FE · Vulkan | 30 FPS | 2400 × 1080 | 1,000,000 | ≥300,000 |
+| Galaxy S20 FE · Vulkan | 30 FPS | 2400 × 1080 | 1,000,000 | 375,000 |
 | iPhone 14 · Safari WebGL 2 | 60 FPS | 960 × 540 | 530,000 | 150,000 |
 | iPhone 14 · Safari WebGL 2 | 30 FPS | 960 × 540 | 930,000 | 360,000 |
 
@@ -52,10 +56,12 @@ Quest Pro used 75% render scale. The full-resolution test missed the target even
 | --- | ---: | --- | ---: | ---: |
 | Quest 3 | 72 FPS | 1680 × 1760 | 50,000 | 25,000 |
 | Quest Pro | 72 FPS | 935 × 1029 | 40,000 | 15,000 |
+| Galaxy S20 FE | 60 FPS | 809 × 755 | 130,000 | 15,000 |
+| Galaxy S20 FE | 30 FPS | 809 × 755 | 300,000 | ≥150,000 |
 | Galaxy S24 | 60 FPS | 818 × 755 | No pass | No pass |
 | Galaxy S24 | 30 FPS | 818 × 755 | ≥350,000 | ≥150,000 |
 
-[WebXR timing, raw trials and passthrough](docs/WEBXR.md) cover a separate stereo browser workload. The iPhone 14 browser did not offer WebXR. On Quest 3, the wearer saw the animated dancer over the room in native Unity. In WebXR passthrough the wearer saw the dancer disappear intermittently. That test failed visual verification.
+[WebXR timing, raw trials and passthrough](docs/WEBXR.md) cover a separate stereo browser workload. The S20 FE confirmed 150,000 dynamic Gaussians at 30 FPS on the first grid and 130,000 on a repeat. The iPhone 14 browser did not offer WebXR. On Quest 3, the wearer saw the animated dancer over the room in native Unity. In WebXR passthrough the wearer saw the dancer disappear intermittently. That test failed visual verification.
 
 ### When playback includes file reads
 
@@ -67,15 +73,15 @@ At one million static Gaussians with an orbiting camera, Universal Gaussian Spla
 
 ### On-device recordings
 
-Select a preview to download the video. These recordings use the same 179,630 static and 33,200 animated Gaussians on each device. They illustrate rendering. Timing tests run separately with capture disabled. The headset recordings show the right eye.
+Select a preview to download the MP4. The phones and Windows show 179,630 static and 33,200 animated Gaussians. Quest 3 shows 85,000 static and 17,600 animated Gaussians in the right eye. The [recordings](docs/CANYON.md#device-recordings) run separately from the timing tests.
 
-| Quest 3 | Quest Pro |
+| Quest 3 | Windows |
 | --- | --- |
-| [![Quest 3 recording](docs/devices/quest-3-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon.mp4) | [![Quest Pro recording](docs/devices/quest-pro-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-pro-canyon.mp4) |
+| [![Quest 3 recording](docs/devices/quest-3-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/quest-3-canyon-smooth.mp4) | [![Windows recording](docs/devices/windows-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/windows-canyon.mp4) |
 
-| Galaxy S24 | iPhone 14 · Safari | Windows |
+| Galaxy S20 FE | Galaxy S24 | iPhone 14 · Safari |
 | --- | --- | --- |
-| [![Galaxy S24 recording](docs/devices/galaxy-s24-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s24-canyon.mp4) | [![iPhone 14 · Safari recording](docs/devices/iphone-14-safari-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/iphone-14-safari-canyon.mp4) | [![Windows recording](docs/devices/windows-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/windows-canyon.mp4) |
+| [![Galaxy S20 FE recording](docs/devices/galaxy-s20-fe-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s20-fe-canyon.mp4) | [![Galaxy S24 recording](docs/devices/galaxy-s24-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/galaxy-s24-canyon.mp4) | [![iPhone 14 · Safari recording](docs/devices/iphone-14-safari-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/iphone-14-safari-canyon.mp4) |
 
 ## Bring your own data
 
