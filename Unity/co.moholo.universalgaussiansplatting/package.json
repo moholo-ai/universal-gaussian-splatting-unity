@@ -1,12 +1,12 @@
 {
   "name": "co.moholo.universalgaussiansplatting",
-  "version": "1.0.0-pre.2",
+  "version": "1.0.0-pre.3",
   "displayName": "Moholo Universal Splatting",
   "description": "Import, view and play 3D Gaussian splats in Unity 6. Supports PLY, SPLAT, KSPLAT, SPZ, SOG, glTF, OpenUSD and sequences. Includes a Quick Start prefab and a custom loader example. Free for personal and commercial projects under the MIT License.",
   "unity": "6000.0",
   "unityRelease": "0f1",
   "license": "MIT",
-  "licensesUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/LICENSE",
+  "licensesUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/LICENSE",
   "author": {
     "name": "Moholo Inc.",
     "url": "https://moholo.co"
@@ -41,8 +41,8 @@
       "path": "Samples~/CustomFormat"
     }
   ],
-  "documentationUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md",
-  "changelogUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/CHANGELOG.md",
+  "documentationUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md",
+  "changelogUrl": "https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/CHANGELOG.md",
   "repository": {
     "type": "git",
     "url": "https://github.com/moholo-ai/universal-gaussian-splatting-unity.git",

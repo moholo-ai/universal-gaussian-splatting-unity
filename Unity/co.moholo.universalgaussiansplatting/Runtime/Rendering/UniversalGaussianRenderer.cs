@@ -84,6 +84,8 @@ namespace Moholo.UniversalGaussianSplatting
         public int viewPassMinGaussians = -1;
         [Tooltip("Where the gaussians are blended. Auto uses an off-screen layer on tile-based GPUs (Apple, mobile), where blending into the back buffer is several times slower. The image is the same.")]
         public SplatTargetMode target = SplatTargetMode.Auto;
+        [Tooltip("Draw this entire splat layer earlier (negative) or later (positive) in the transparent queue. Use for separate backdrops and subjects. Nonzero offsets use direct rendering. Zero keeps automatic sorting.")]
+        [Range(-99, 99)] public int renderQueueOffset;
         /// <summary>
         /// The opacity under which a pixel of a splat is not drawn: 1/255. A splat whose opacity is below it changes
         /// no pixel, so it is not drawn either. Fixed: no setting may draw fewer gaussians.
@@ -181,7 +183,7 @@ namespace Moholo.UniversalGaussianSplatting
         /// <summary>Whether this camera gets the off-screen layer: built-in pipeline, no multisampled target (the layer must share the camera's depth buffer).</summary>
         bool UseOffscreen(Camera camera)
         {
-            if (target == SplatTargetMode.Direct) return false;
+            if (target == SplatTargetMode.Direct || renderQueueOffset != 0) return false;
             if (GraphicsSettings.currentRenderPipeline != null) return false; // scriptable pipelines get their own pass
             if (IsStereo(camera)) return false;
             Rect vr = camera.rect;
@@ -659,6 +661,12 @@ namespace Moholo.UniversalGaussianSplatting
             return _shViewPass;
         }
 
+        void SetLayerOrder(Material material)
+        {
+            int queue = (int)RenderQueue.Transparent + Mathf.Clamp(renderQueueOffset, -99, 99);
+            if (material.renderQueue != queue) material.renderQueue = queue;
+        }
+
         void SubmitCamera(Camera camera)
         {
             if (!HasData || camera == null) return;
@@ -760,6 +768,7 @@ namespace Moholo.UniversalGaussianSplatting
             if (_packedData) { SetKeyword("MOHOLO_SHCOLOR", shColor); if (shColor) { props.SetTexture(s_shColorId, st.ShColor); degree = 0; } }
             SetKeyword("MOHOLO_SH1", degree == 1); SetKeyword("MOHOLO_SH2", degree == 2); SetKeyword("MOHOLO_SH3", degree == 3);
 
+            SetLayerOrder(_material);
             var rp = new RenderParams(_material)
             {
                 camera = camera,
@@ -833,6 +842,7 @@ namespace Moholo.UniversalGaussianSplatting
             int g3 = Math.Min(_groupCount[3], drawCount - g0 - g1 - g2);
             var v = new GpuDepthSorter.ViewInputs
             {
+                DataVersion = _dataVersion,
                 Positions = _positions, Scales = _scales, Rotations = _rotations, Colors = _colors, Sh = _sh,
                 ShPages = _shPages, ShPageRows = _shPageRows,
                 Count = drawCount, DataWidth = dataWidth, MaxShDegree = degree,
@@ -944,6 +954,7 @@ namespace Moholo.UniversalGaussianSplatting
             // only a fresh mono sort leaves the visible gaussians as a prefix of the order; with clusters the order holds only
             // gaussians of listed clusters, the counted ones first, on every frame until the next sort
             bool prefix = clustered || (v.Sort && !stereo);
+            SetLayerOrder(drawMaterial);
             var rp = new RenderParams(drawMaterial)
             {
                 camera = camera, layer = gameObject.layer, matProps = _viewProps, worldBounds = WorldBounds(toWorld),

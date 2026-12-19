@@ -1,10 +1,10 @@
 {
   "name": "co.moholo.splats.example",
-  "version": "1.0.0-pre.2",
+  "version": "1.0.0-pre.3",
   "displayName": "Universal Splatting Plugin Example",
   "description": "An independent animated format plugin for Universal Gaussian Splatting. Install the base package first.",
   "unity": "6000.0",
   "license": "MIT",
   "author": { "name": "Moholo Inc." },
-  "dependencies": { "co.moholo.universalgaussiansplatting": "1.0.0-pre.2" }
+  "dependencies": { "co.moholo.universalgaussiansplatting": "1.0.0-pre.3" }
 }

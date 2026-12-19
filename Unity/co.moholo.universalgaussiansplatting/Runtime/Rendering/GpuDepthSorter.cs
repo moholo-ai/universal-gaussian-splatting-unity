@@ -377,6 +377,8 @@ namespace Moholo.UniversalGaussianSplatting
 
         public struct ViewInputs
         {
+            // A new animation frame can overwrite the same textures with the same dimensions.
+            public int DataVersion;
             public Texture Positions, Scales, Rotations, Colors, Sh;
             /// <summary>The SH data in pages (Sh is page 0) and the rows of every page but the last; null or one page = Sh alone.</summary>
             public Texture[] ShPages;
@@ -549,7 +551,8 @@ namespace Moholo.UniversalGaussianSplatting
         // exact comparison (the == operators of vectors and matrices allow a small difference)
         static bool SameView(ref ViewInputs a, ref ViewInputs b)
         {
-            return ReferenceEquals(a.ShPages, b.ShPages) && a.ShPageRows == b.ShPageRows && a.Positions == b.Positions && a.Scales == b.Scales && a.Rotations == b.Rotations && a.Colors == b.Colors && a.Sh == b.Sh &&
+            return a.DataVersion == b.DataVersion &&
+                   ReferenceEquals(a.ShPages, b.ShPages) && a.ShPageRows == b.ShPageRows && a.Positions == b.Positions && a.Scales == b.Scales && a.Rotations == b.Rotations && a.Colors == b.Colors && a.Sh == b.Sh &&
                    a.Count == b.Count && a.DataWidth == b.DataWidth && a.SplatToWorld.Equals(b.SplatToWorld) && a.View.Equals(b.View) && a.Proj.Equals(b.Proj) &&
                    a.CamInData.Equals(b.CamInData) && a.Layout.Equals(b.Layout) && a.Params.Equals(b.Params) && a.Screen.Equals(b.Screen) && a.Axis.Equals(b.Axis) &&
                    a.Cull.Equals(b.Cull) && a.Reveal.Equals(b.Reveal) && a.RevealB.Equals(b.RevealB) && ReferenceEquals(a.Masks, b.Masks) && a.MasksVersion == b.MasksVersion && a.DepthNear == b.DepthNear && a.DepthFar == b.DepthFar &&

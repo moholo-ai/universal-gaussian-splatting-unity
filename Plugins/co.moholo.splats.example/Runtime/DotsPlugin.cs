@@ -5,13 +5,19 @@ using System.Globalization;
 using System.Text;
 using Moholo.UniversalGaussianSplatting;
 
+#if UNITY_5_3_OR_NEWER
+// Players can load this package without any scene or core reference to its assembly.
+// Make UnityLinker inspect the startup callback even in a stripped IL2CPP build.
+[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]
+#endif
+
 namespace Moholo.ExampleDots
 {
     public sealed class DotsPlugin : ISplatPlugin
     {
         const string Signature = "ORBIT ";
         public string Id => "co.moholo.splats.example";
-        public string Version => "1.0.0-pre.2";
+        public string Version => "1.0.0-pre.3";
         public int ApiVersion => 1;
         public string Name => "Orbit Dots";
         public string[] Extensions => new[] { ".orbitdots" };

@@ -2,14 +2,14 @@
 
 Open a Gaussian capture, drop it into a Unity 6 scene and view it through your own camera. One component handles file loading, playback, masks and render settings. The package uses Unity APIs and ships without native libraries.
 
-**1.0.0-pre.2** · [User guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.2) · [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/LICENSE)
+**1.0.0-pre.3** · [User guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.3) · [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/LICENSE)
 
 ## Install with Unity Package Manager
 
 In **Window → Package Manager**, select **+ → Install package from git URL**. Paste the following URL and click **Install**.
 
 ```text
-https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Unity/co.moholo.universalgaussiansplatting#v1.0.0-pre.2
+https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Unity/co.moholo.universalgaussiansplatting#v1.0.0-pre.3
 ```
 
 Without Git, download the **.tgz** from the release and choose **Install package from tarball**. Use one installation method per project.
@@ -20,7 +20,7 @@ Without Git, download the **.tgz** from the release and choose **Install package
 2. Drag **Universal Gaussian Splatting (knot)** from the imported sample into an empty scene with a camera.
 3. Press Play. For a close view, try a camera at `(0, 0, -5.5)` facing along positive Z with a 45° vertical field of view. The package leaves your camera and controls alone.
 
-This preview still needs an in-editor and player rendering check.
+On Quest 3, a turning version of the sample reached 71.35 FPS with 210,000 static Gaussians and 70.92 FPS with 190,000 Gaussians changing position every frame. Each count passed three six-second runs within 2% of 72 FPS at 2016 × 1760 per eye. The animation used precomputed positions in memory. Results depend on coverage, overlap and lighting. Some headset captures showed an extra fragment at the edge.
 
 ## Bring your own data
 
@@ -53,10 +53,10 @@ public sealed class OpenCapture : MonoBehaviour
 
 ## Add a plugin
 
-Install independent format plugins through Unity Package Manager. See the [plugin guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/docs/PLUGINS.md) for an animated example and a package generator.
+Install independent format plugins through Unity Package Manager. See the [plugin guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/docs/PLUGINS.md) for an animated example and a package generator.
 
-For a custom format, import **Custom Format Module** from Samples. It demonstrates detection, loader registration and frame access. See [contributing](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/CONTRIBUTING.md) for tests and issue reporting.
+For a custom format, import **Custom Format Module** from Samples. It demonstrates detection, loader registration and frame access. See [contributing](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/CONTRIBUTING.md) for tests and issue reporting.
 
 ## License
 
-Use the plugin and samples in personal and commercial projects under the [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/LICENSE). Include the copyright and license notice when distributing copies or substantial portions of the software. Check the rights to any captures you import separately.
+Use the plugin and samples in personal and commercial projects under the [MIT License](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.3/LICENSE). Include the copyright and license notice when distributing copies or substantial portions of the software. Check the rights to any captures you import separately.

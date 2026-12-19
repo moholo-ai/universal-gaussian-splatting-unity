@@ -99,6 +99,7 @@ namespace Moholo.UniversalGaussianSplatting.Editor
             if (open)
             {
                 G.Field(r, "target", bt);
+                G.Field(r, "renderQueueOffset", bt);
                 G.Field(r, "indexedQuads", bt);
                 G.Field(r, "triangleSplats", bt);
                 G.Field(r, "discardBelowCutoff", bt);

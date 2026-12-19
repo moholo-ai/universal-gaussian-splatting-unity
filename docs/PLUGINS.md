@@ -5,10 +5,10 @@ Plugin API 1 is included in the base package from 1.0.0-pre.2. A format plugin i
 ## Try the sample
 
 1. Install the [base package](../README.md) first. Keep it in the project's direct dependencies.
-2. Add the following Git URL in Package Manager, or install the separate example tarball from the same release.
+2. Install the Orbit Dots example from this checkout with **Install package from disk**. Select the following file. Use example version 1.0.0-pre.3 or later for stripped players. Install the matching base package, version 1.0.0-pre.3.
 
 ```text
-https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Plugins/co.moholo.splats.example#v1.0.0-pre.2
+Plugins/co.moholo.splats.example/package.json
 ```
 
 3. Create a plain text file called `Assets/demo.orbitdots` containing `ORBIT 512`. Drag the asset into a scene, put your camera at (0, 0, -5) facing positive Z and press Play. You should see a colored animated ring.
@@ -27,13 +27,33 @@ This creates `../my-plugins/com.example.clouds` with its own manifest, assembly 
 ## Public API
 
 - Implement `ISplatPlugin` with a unique ID and format name, a package version, a literal API major of 1, and extensions such as `.cloudpts`. An empty extension array works for signature-only detection. Keep metadata immutable. The same ID and type can register repeatedly. Conflicting IDs, duplicate names and incompatible versions are rejected.
-- Call `SplatPlugins.Register` from editor and player initialization callbacks as shown in [DotsPlugin.cs](../Plugins/co.moholo.splats.example/Runtime/DotsPlugin.cs). The direct reference also makes registration visible to code stripping. For binary-only packages, preserve your startup entry point in the player build. Install only trusted Unity packages. Registration runs installed code and never downloads code.
+- Call `SplatPlugins.Register` from editor and player initialization callbacks as shown in [DotsPlugin.cs](../Plugins/co.moholo.splats.example/Runtime/DotsPlugin.cs). Keep the runtime assembly marker described below. Install only trusted Unity packages. Registration runs installed code and never downloads code.
 - `Probe` inspects up to the supplied length, at most 4096 bytes. Return 0 for unknown data, a lower score for an extension hint and 100 for a strong signature. The highest score wins and later registrations win ties. Validate input again in `Load`, including when a loader is forced by name.
 - `Load` receives `ISplatStorage` and `SplatLoadOptions`. Honor the count and SH limits. Return a new `IGaussianSource` per open. Set frame count and rate for animation. Implement `IFrameAddressable` only when independent frames can be decoded concurrently. Keep Unity object access on the main thread. Dispose resources when the player closes the source.
 - Use `ISplatFile` for disk paths, `ISplatStreamStorage` for seekable data and `ISplatStorage.Read` for relative companion files. Self-contained files can reuse [the example importer](../Plugins/co.moholo.splats.example/Editor/DotsImporter.cs). Unity requires a ScriptedImporter attribute for each extension in the Project window. Multi-file or very large sources should open through the component's Source path or URL.
 - HTTP(S) files download before normal detection by default. For streaming, implement `ISplatUrlPlugin` too. Match only your own URLs in `HandlesUrl`. It runs synchronously, so avoid I/O. `OpenUrl` receives the original URL and options on the load worker. Return false from `HandlesUrl` on targets without the threading or network support you require.
 - `SplatPlugins.Installed` returns a snapshot. `Unregister(id)` removes future opens including URL routes. Existing sources keep their lifetime. Unity assembly reload clears static registrations. Legacy `ISplatLoader` registrations still work.
 
+## Keep callbacks in stripped players
+
+A scene can use an imported asset without referencing the plugin assembly directly. Unity may then omit the assembly when building a player. The Editor will still recognize the file. The original 1.0.0-pre.2 example had this issue on WebGL.
+
+For plugins generated from the original example, put this attribute once in the **runtime** assembly after the using directives and before the namespace. The updated generator includes it.
+
+```csharp
+#if UNITY_5_3_OR_NEWER
+[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]
+#endif
+```
+
+Keep the `RuntimeInitializeOnLoadMethod` on the registration method. [AlwaysLinkAssembly](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Scripting.AlwaysLinkAssemblyAttribute.html) tells UnityLinker to process the assembly. Preserve any additional types reached only by reflection separately.
+
+Test a stripped player whose scripts use only the base API. Check that the plugin appears exactly once in `SplatPlugins.Installed`, then open and seek its animated sample. Calling the plugin from the test directly can mask a missing startup callback.
+
 ## Release independently
 
 Keep the core as a versioned dependency in the plugin manifest. Pin both packages in the project's manifest for Git or tarball installs, since Unity does not resolve arbitrary Git dependencies from a package's own manifest. Publish only the plugin package from its own repository or registry. Verify import, standalone player builds, startup with domain reload disabled, repeated opens, disposal and plugin removal on each supported target. No change to the core repository is required.
+
+## Compatibility check
+
+We built a Unity 6000.3.8f1 WebGL player with the base package, Orbit Dots and a generated CLOUDPTS plugin. The test imported and rendered both formats, removed Orbit Dots at runtime and verified that CLOUDPTS still rendered and advanced to a different pose. The player passed all 31 checks. A separate build with just the example extension passed 26 checks.

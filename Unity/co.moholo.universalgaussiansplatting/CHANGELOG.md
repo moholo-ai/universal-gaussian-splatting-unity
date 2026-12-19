@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-pre.3] - 2026-12-18
+
+- Refresh the GPU view when a new animation frame reuses textures with a stationary camera.
+- Set the render queue offset in Drawing to keep a separate background behind an animated subject.
+- Preserve the optional Orbit Dots startup registration in stripped players.
+- Offer the Canyon scenes as a separate download with the release.
+
 ## [1.0.0-pre.2] - 2026-12-18
 
 - Add plugin API 1, optional streaming URL handlers, shared asset import and plugin diagnostics.
