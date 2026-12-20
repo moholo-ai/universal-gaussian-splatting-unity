@@ -16,3 +16,5 @@ jobs:
       - run: dotnet run --project tests/host -c Release
       - name: Verify documentation examples
         run: python3 tests/docs/tutorial.py
+      - name: Check packaged guides
+        run: python3 tools/sync_docs.py --check

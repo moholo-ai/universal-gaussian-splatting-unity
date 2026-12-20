@@ -1,5 +1,7 @@
 # Moholo Universal Splatting
 
+[All guides](README.md) · [First project](TUTORIAL.md) · [Create a format plugin](FORMAT-TUTORIAL.md) · [Plugin API](PLUGINS.md) · [Rendering](RENDERING.md) · [Transparency](TRANSPARENCY.md)
+
 Copyright (c) 2026 Moholo Inc. Distributed under the MIT License.
 
 This preview targets Unity 6, the built-in render pipeline, URP and HDRP.
@@ -7,7 +9,7 @@ It uses the built-in IMGUI and UnityWebRequest modules. Test your target device 
 
 ## Getting started
 
-[Illustrated tutorial](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/TUTORIAL.md) · [Data and sequences](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/SOURCES.md) · [Runtime examples](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/RUNTIME.md) · [Build checklist](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/DEPLOYMENT.md) · [Troubleshooting](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/TROUBLESHOOTING.md)
+[Illustrated tutorial](TUTORIAL.md) · [Data and sequences](SOURCES.md) · [Runtime examples](RUNTIME.md) · [Build checklist](DEPLOYMENT.md) · [Troubleshooting](TROUBLESHOOTING.md)
 
 The guides identify which features require a development checkout. The pre.3 release includes the base player and plugin API 1.
 
@@ -130,7 +132,7 @@ Start with Auto when an option offers it. The Inspector estimates the choice for
 | `slicedSortBudgetMs` | 3 ms per frame for sliced sorting on targets without threads. |
 | `resortOnMove`, `webDirectUpload` | Enabled by default. |
 
-[Rendering and profiling guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/RENDERING.md) · [Measured device results](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md)
+[Rendering and profiling guide](RENDERING.md) · [Measured device results](BENCHMARKS.md)
 
 **Platform defaults for an eight-core device**
 
@@ -236,7 +238,7 @@ A local sequence manifest resolves frames beside the JSON file. A normal URL dow
 
 ## Adding a format
 
-Start with the [reader tutorial](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/FORMAT-TUTORIAL.md). Use [plugin API 1](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/PLUGINS.md) for an independently installed package. The Diagnostics group lists registered plugins and API versions.
+Start with the [reader tutorial](FORMAT-TUTORIAL.md). Use [plugin API 1](PLUGINS.md) for an independently installed package. The Diagnostics group lists registered plugins and API versions.
 
 Implement `ISplatPlugin` and register with `SplatPlugins.Register` at Editor and player startup. Return an `IGaussianSource` from the loader. Existing `ISplatLoader` modules can continue using `SplatLoaderRegistry.Register`.
 `IGaussianDeformer` is the hook for modules that move gaussians between source and renderer.

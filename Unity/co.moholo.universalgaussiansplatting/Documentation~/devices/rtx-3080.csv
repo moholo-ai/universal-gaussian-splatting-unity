@@ -1,0 +1,15 @@
+stream,decode,hz,dyn,n,seconds,frames,fps,median,p95,late,changed,submitted,sorts,sort,view,interruptions,errors,pass,confirm
+False,0.000,60,False,18000000,15.022,638,42.471,23.916,26.171,171,0,638,582,GpuRadix,True,0,0,False,True
+False,0.000,60,False,9000000,15.012,1160,77.273,12.756,15.219,0,0,1160,1066,GpuRadix,True,0,0,True,True
+False,0.000,60,False,13000000,15.015,854,56.877,17.653,19.938,1,0,854,779,GpuRadix,True,0,0,False,True
+False,0.000,60,False,11000000,15.012,982,65.416,15.134,17.495,0,0,982,907,GpuRadix,True,0,0,True,True
+False,0.000,60,False,12000000,15.010,907,60.425,16.530,18.744,0,0,907,832,GpuRadix,True,0,0,True,True
+False,15.762,60,True,1000000,15.001,732,48.798,20.199,22.776,4,732,732,732,GpuRadix,False,0,0,False,True
+False,7.912,60,True,500000,15.009,1432,95.407,10.315,11.873,0,1432,1432,1432,GpuRadix,False,0,0,True,True
+False,12.301,60,True,750000,15.007,941,62.704,15.982,17.084,0,941,941,941,GpuRadix,False,0,0,True,True
+False,14.784,60,True,850000,15.010,799,53.233,18.618,20.061,0,799,799,799,GpuRadix,False,0,0,False,True
+False,12.945,60,True,800000,15.007,893,59.504,16.772,17.814,0,893,893,893,GpuRadix,False,0,0,True,True
+True,0.065,60,True,2000000,15.006,882,58.777,16.953,19.205,0,882,882,882,GpuRadix,False,0,0,False,True
+True,0.020,60,True,1000000,15.008,1580,105.277,9.417,11.668,0,1580,1580,1580,GpuRadix,False,0,0,True,True
+True,0.038,60,True,1500000,15.005,1112,74.110,13.410,15.976,0,1112,1112,1112,GpuRadix,False,0,0,True,True
+True,0.059,60,True,1750000,15.002,1035,68.992,14.479,16.675,0,1035,1035,1035,GpuRadix,False,0,0,True,True

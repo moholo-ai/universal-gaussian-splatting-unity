@@ -1,0 +1,10 @@
+renderer,count,input,setup_ms
+aras,60000,ply,54.705
+aras,300000,ply,13.8
+aras,1000000,ply,44.098
+vfx,60000,prefab,4.778
+vfx,300000,prefab,2.205
+vfx,1000000,prefab,33.358
+ugs,60000,ply,60.596
+ugs,300000,ply,40.121
+ugs,1000000,ply,107.52

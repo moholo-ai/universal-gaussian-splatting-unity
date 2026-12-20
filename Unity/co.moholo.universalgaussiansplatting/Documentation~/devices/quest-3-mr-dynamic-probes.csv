@@ -1,0 +1,5 @@
+hz,dyn,n,seconds,frames,fps,median,p95,late,changed,submitted,sorts,sort,view,interruptions,errors,pass,confirm,interrupted
+72,True,240000,3.001,215,71.649,13.812,14.983,1,215,215,215,CpuCounting,True,0,0,True,False,False
+72,True,240000,6.003,430,71.625,13.843,14.917,3,430,430,430,CpuCounting,True,0,0,True,True,False
+72,True,240000,6.005,386,64.283,13.884,15.252,7,386,385,385,CpuCounting,True,0,0,False,True,False
+72,True,235000,3.009,213,70.794,13.888,15.344,4,213,213,213,CpuCounting,True,0,0,True,False,False

@@ -16,6 +16,8 @@ each new asset. Only submit work you can share under the project [license](LICEN
 
 ## Test documentation examples
 
+Edit guides in `docs/` and run `python3 tools/sync_docs.py` to refresh the copies in the Unity package. Edit the package reference in `Documentation~/index.md` directly. The guides, tutorial images, transparency examples and measurement tables ship with the package. Large benchmark recordings and repository tools are linked online.
+
 Run `python3 tests/docs/tutorial.py` from the repository root with Python 3.9+ and .NET 8. The test generates a temporary reader from the [format tutorial](docs/FORMAT-TUTORIAL.md), loads its data, checks invalid inputs and exercises the [sequence](docs/SOURCES.md#play-a-sequence) and [in-memory](docs/PLUGINS.md#storage-and-network-access) examples. Keep the examples in sync with the tests.
 
 To check the Unity-specific controller, follow the [first project](docs/TUTORIAL.md) and [runtime controller](docs/RUNTIME.md) instructions in a clean project. Verify a stripped player with no reference from scene scripts to the extension assembly. Check the knot count, two distinct poses, final index, rewind, unload and the Beads heart.

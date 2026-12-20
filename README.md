@@ -2,7 +2,7 @@
 
 **Free, open-source Gaussian splatting for Unity 6.** Drop a capture into a scene or play an animated sequence with your own camera. Load PLY, SPLAT, KSPLAT, SPZ, SOG, glTF and OpenUSD. The MIT-licensed package uses Unity APIs and ships without native libraries.
 
-**[Documentation](docs/README.md)** · [First project tutorial](docs/TUTORIAL.md) · [Supported formats](docs/SOURCES.md) · [C# API](docs/RUNTIME.md) · [Write a plugin](docs/FORMAT-TUTORIAL.md) · [Build for devices](docs/DEPLOYMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+**[Documentation](docs/README.md)** · [Unity package manual](Unity/co.moholo.universalgaussiansplatting/Documentation~/README.md) · [First project tutorial](docs/TUTORIAL.md) · [Supported formats](docs/SOURCES.md) · [C# API](docs/RUNTIME.md) · [Write a plugin](docs/FORMAT-TUTORIAL.md) · [Build for devices](docs/DEPLOYMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
 [Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting-v2.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [All counts (CSV)](docs/devices/capacity.csv) · [Renderer comparison](docs/COMPARISON.md) · [WebXR](#immersive-webxr) · [Recordings](#on-device-recordings)
 
