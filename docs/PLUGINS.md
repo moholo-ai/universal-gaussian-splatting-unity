@@ -1,4 +1,10 @@
+[Documentation](README.md) / Plugin API
+
 # Build a format plugin for Unity
+
+**New to the API?** Follow the [Beads tutorial](FORMAT-TUTORIAL.md) for a working parser, an input file, a Unity capture and failure tests. For playback of an existing file, start with the [C# player](RUNTIME.md).
+
+[Register a plugin](#public-api) · [Frame layout](#frame-layout) · [Storage](#storage-and-network-access) · [Stripped builds](#keep-callbacks-in-stripped-players) · [Position streaming on main](#streaming-positions)
 
 Plugin API 1 is included in the base package from 1.0.0-pre.2. A format plugin is a separate Unity Package Manager package. It can be public or private. The core has no dependency on the plugin.
 
@@ -33,6 +39,79 @@ This creates `../my-plugins/com.example.clouds` with its own manifest, assembly 
 - Use `ISplatFile` for disk paths, `ISplatStreamStorage` for seekable data and `ISplatStorage.Read` for relative companion files. Self-contained files can reuse [the example importer](../Plugins/co.moholo.splats.example/Editor/DotsImporter.cs). Unity requires a ScriptedImporter attribute for each extension in the Project window. Multi-file or very large sources should open through the component's Source path or URL.
 - HTTP(S) files download before normal detection by default. For streaming, implement `ISplatUrlPlugin` too. Match only your own URLs in `HandlesUrl`. It runs synchronously, so avoid I/O. `OpenUrl` receives the original URL and options on the load worker. Return false from `HandlesUrl` on targets without the threading or network support you require.
 - `SplatPlugins.Installed` returns a snapshot. `Unregister(id)` removes future opens including URL routes. Existing sources keep their lifetime. Unity assembly reload clears static registrations. Legacy `ISplatLoader` registrations still work.
+
+## Frame layout
+
+The [Beads exercise](FORMAT-TUTORIAL.md) shows a complete `Load` method. The following contract also applies to a source created directly in code.
+
+Create `new GaussianFrame(count, degree)`. Use one consistent point order across all arrays. Let `i` be the point index, `c` the color or axis index in 0–2 and `k` a zero-based higher-order coefficient index. The [frame implementation](../Unity/co.moholo.universalgaussiansplatting/Runtime/Core/GaussianFrame.cs) defines the layout.
+
+| Array | Index | Values expected by the renderer |
+| --- | --- | --- |
+| `Positions` | `3*i + c` | XYZ in your scene units. X right, Y down, Z forward. Apply coordinate conversion once. |
+| `Scales` | `3*i + c` | Three positive linear scales. Exponentiate log scales once when decoding a file that uses them. |
+| `Rotations` | `4*i` through `4*i+3` | Normalized quaternion XYZW. Identity is (0, 0, 0, 1). |
+| `Opacities` | `i` | Linear opacity in [0, 1]. Convert logits when the format stores logits. |
+| `ShDc` | `3*i + c` | Base SH coefficients. For normalized display RGB use `(channel - 0.5f) / GaussianFrame.ShC0`. |
+| `ShRest` | `(i * m + k) * 3 + c` | Higher-order coefficients with RGB adjacent, where `m = (degree + 1)² - 1`. Degree zero has no higher array. |
+
+For example, a degree-1 point stores three extra basis coefficients, each with three channels. A degree-3 point stores 15 extra coefficients and 45 floats. Some exporters store all red coefficients together. Transpose those on input and verify a rotating view with a known reference.
+
+### Implement an animated source
+
+- For a still, return `new StaticGaussianSource(frame, Name)`. For a clip, implement `IGaussianSource`. Set `Info.Format`, `MaxCount`, `FrameCount`, `FrameRate` and `ShDegree`. `Duration` is the frame count divided by the positive source rate.
+- `OpenFrame(double seconds)` returns data valid until the next call or disposal. For regular discrete frames, floor the time multiplied by the source rate, then clamp the index to the valid range. A clip with 120 poses at 30 FPS ends on index 119.
+- Implement `IFrameAddressable.DecodeFrame(int index)` when any frame can be decoded independently, in parallel and out of order. Avoid a shared seek cursor and mutable scratch arrays. If an algorithm depends on previous poses, keep the sequential interface until random access is safe.
+- Expect early close, a second open or a seek while work is in flight. Release owned streams and caches in `Dispose`. Keep decoder work independent of Unity scene objects. A runtime with no background threads can execute loading inline.
+
+Check a new decoder with a known first pose, middle pose, final pose, backward seek and repeated opens. Compare attribute arrays as well as counts. A visually plausible rotation can still have its quaternion components in the wrong order.
+
+## Storage and network access
+
+| Capability | Use it for | Boundary |
+| --- | --- | --- |
+| `ISplatStorage` | `MainName`, `ReadMain()`, `Exists(relativeName)` and `Read(relativeName)` | Resolve companion names relative to the main file. Keep them inside the intended data root. |
+| `ISplatStreamStorage` | `MainLength` and `OpenMain()` | Check size before allocation. Dispose each stream you open. |
+| `ISplatFile` | `FullPath` for a local file | A memory asset or browser download may have no filesystem path. |
+| `ISplatDirectory` | `OpenedAsFolder` and `ListFiles()` | A URL does not provide a directory listing by default. |
+| `MemorySplatStorage` | Assemble a manifest and its neighboring files from known bytes | Add each entry before opening. Keep the arrays immutable. |
+
+The built-in sequence reader is a useful way to test a storage adapter. This helper supplies two complete, self-contained SPLAT files and a manifest. Use `player.Open(TwoPoses.Create(first.Data, second.Data))` with two imported SPLAT assets. If you inspect the result without a player, dispose it yourself.
+
+```csharp
+using System.Text;
+using Moholo.UniversalGaussianSplatting;
+
+public static class TwoPoses
+{
+    public static IGaussianSource Create(byte[] first, byte[] second)
+    {
+        const string json = "{\"splatSequence\":1,\"fps\":2,\"files\":[\"a.splat\",\"b.splat\"]}";
+        var storage = new MemorySplatStorage("clip.json", Encoding.UTF8.GetBytes(json))
+            .Add("a.splat", first)
+            .Add("b.splat", second);
+        return SplatLoaderRegistry.Open(storage);
+    }
+}
+```
+
+For a URL plugin, `HandlesUrl` runs during routing and must be fast. Match a specific scheme, host and path pattern that you own. Return false for unrelated URLs so the regular downloader and other plugins still work. `OpenUrl` receives the original string and loader limits. Keep network timeouts, request sizes and cache ownership explicit. Never place credentials in diagnostics. Test failed, partial and canceled requests as well as the working path.
+
+### Registration and isolation
+
+The Editor importer, player startup and runtime loader do different jobs. Test each independently.
+
+| Check | What it establishes |
+| --- | --- |
+| Import, then force a reimport | The Editor assembly owns the suffix and calls the shared importer. |
+| Inspect `SplatPlugins.Installed` after two registrations | The ID appears once. Names must be unique even across plugins with different IDs. |
+| Rename a memory input and keep its signature | Detection works independently of Unity's importer. Headerless formats may need the correct suffix. |
+| Pass invalid bytes with `ForceLoader` set to the format name | `Load` validates even when automatic probing is skipped. |
+| Call `SplatPlugins.Unregister(id)` with a source still open | New requests stop routing to the plugin. The caller can finish using and dispose the existing source. |
+| Repeat Play Mode with domain reload disabled | The startup callback restores registration without duplicates. |
+| Build with only base types referenced by scene scripts | The plugin survives managed stripping on the target. |
+
+[Registry](../Unity/co.moholo.universalgaussiansplatting/Runtime/Core/SplatLoaderRegistry.cs) · [Plugin contracts](../Unity/co.moholo.universalgaussiansplatting/Runtime/Core/SplatPlugins.cs) · [Storage contracts](../Unity/co.moholo.universalgaussiansplatting/Runtime/Core/SplatStorage.cs)
 
 ## Streaming positions
 
@@ -92,5 +171,7 @@ Test a stripped player whose scripts use only the base API. Check that the plugi
 Keep the core as a versioned dependency in the plugin manifest. Pin both packages in the project's manifest for Git or tarball installs, since Unity does not resolve arbitrary Git dependencies from a package's own manifest. Publish only the plugin package from its own repository or registry. Verify import, standalone player builds, startup with domain reload disabled, repeated opens, disposal and plugin removal on each supported target. No change to the core repository is required.
 
 ## Compatibility check
+
+The [tutorial example](FORMAT-TUTORIAL.md) was tested with the released base package and Orbit Dots in Unity 6000.3.8f1 on Windows with Direct3D 11 and High managed stripping. The same player loaded the Quick Start knot, played and scrubbed the ring, unloaded it and rendered the 14-point Beads file. See the [repeatable host checks](../tests/docs/tutorial.py) for the reader and the [build checklist](DEPLOYMENT.md) for device verification.
 
 We built a Unity 6000.3.8f1 WebGL player with the base package, Orbit Dots and a generated CLOUDPTS plugin. The test imported and rendered both formats, removed Orbit Dots at runtime and verified that CLOUDPTS still rendered and advanced to a different pose. The player passed all 31 checks. A separate build with just the example extension passed 26 checks.

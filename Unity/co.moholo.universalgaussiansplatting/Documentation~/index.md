@@ -3,11 +3,13 @@
 Copyright (c) 2026 Moholo Inc. Distributed under the MIT License.
 
 This preview targets Unity 6, the built-in render pipeline, URP and HDRP.
-It uses the built-in IMGUI and UnityWebRequest modules. Performance measurements
-below informed the original platform defaults. Test your target device and
-pipeline before adopting this preview.
+It uses the built-in IMGUI and UnityWebRequest modules. Test your target device and pipeline with the camera path and data you intend to ship.
 
 ## Getting started
+
+[Illustrated tutorial](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/TUTORIAL.md) · [Data and sequences](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/SOURCES.md) · [Runtime examples](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/RUNTIME.md) · [Build checklist](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/DEPLOYMENT.md) · [Troubleshooting](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/TROUBLESHOOTING.md)
+
+The guides identify which features require a development checkout. The pre.3 release includes the base player and plugin API 1.
 
 1. Drag the **Universal Gaussian Splatting** prefab (`Prefabs/Universal Gaussian Splatting.prefab` in the package, or GameObject > Moholo >
    Universal Gaussian Splatting) into your scene and assign a splat asset or a **Source**. Your camera, your controls: the
@@ -30,7 +32,7 @@ The one component: opens a source, plays it, and draws it. Add Component > Mohol
 |---|---|
 | `asset` | An imported splat asset. Wins over `source`. |
 | `source` | File path, `StreamingAssets`-relative path, or `http(s)` URL. |
-| `Open(string)`, `Open(GaussianSplatAsset)`, `Open(name, bytes)`, `Open(IGaussianSource)` | Open a source. Decoding runs on a worker thread. |
+| `Open(string)`, `Open(GaussianSplatAsset)`, `Open(name, bytes)`, `Open(IGaussianSource)` | Open a source. Decoding uses a worker where supported. A WebGL player can decode inline. |
 | `Play()`, `Pause()`, `Stop()`, `Seek(seconds)` | Transport for animated sources (sequences). |
 | `Close()` | Frees the source and the GPU data. |
 | `Status` | `Idle`, `Loading`, `Ready`, `Playing`, `Paused`, `Error`. |
@@ -97,6 +99,8 @@ its settings are kept. Scripts that name `GaussianSplatRenderer` need the new na
 
 ### Transparent surfaces
 
+**Development checkout.** This setting was added after 1.0.0-pre.3.
+
 Open **Drawing → Transparency Surfaces** and add the transforms of the transparent meshes, particle systems or world-space UI rectangles that intersect your splats. Leave the list empty for normal rendering. In code, assign the same transforms on the renderer.
 
 ```csharp
@@ -112,26 +116,23 @@ Each selected queue contributes one visible surface depth per pixel. UGS draws t
 - Active surfaces force direct drawing and take precedence over Render Queue Offset. Each additional queue adds another splat draw and a depth texture region per eye. This requires a single-channel float render target. Measure on your target device before enabling it in a large scene.
 
 ### Performance options and platform defaults
-Every performance option is a setting of the component (Inspector, or `Renderer.<field>` from code) and defaults to
-**Auto** (`-1` / `0` where the setting is a number). Auto takes the best known value for the device the player runs on,
-from one table, `SplatPlatformDefaults` (`Runtime/Core/SplatPlatformDefaults.cs`), which cites the measurement behind
-each rule. Precedence: a value set on the component > a global static override (`GpuDepthSorter.BlockOverride` /
-`TiledRadix`, `UniversalGaussianRenderer.IndexedQuadsOverride` / `ResortOnMove` / `WebDirectUpload` / `SlicedSortBudgetMs`,
-`DepthSorter.MaxThreads`; these exist for the test harness) > the table for the real device.
+Start with Auto when an option offers it. The Inspector estimates the choice for the active build target. The player resolves the choice for the device and graphics API that actually run. Component overrides take precedence over global test overrides and platform defaults. Use the active sort and view-pass diagnostics to confirm a particular scene.
 
-| Setting | Auto means | Measurement behind it |
-|---|---|---|
-| `sortMode` | GPU radix sort on desktop Direct3D 11/12, Vulkan, Metal and WebGPU (desktop browsers); CPU counting sort on phones, headsets, OpenGL, WebGL2; iPhones: GPU radix from 1.5M gaussians | desktop: about 1 ms per million gaussians; Quest Pro VR biker 60 fps CPU vs 49.3 tiled GPU; Quest Pro flat window, three rounds: CPU 57.8-60.2 / 38.2-42.6 / 16.7-18.4 / 14.1-16.2 fps vs tiled GPU 39.3-42.1 / 25.2 / 9.6-9.9 / 9.5-9.7 (biker, skull, apartment, horned lizard); Galaxy S24 not re-measured on this code; iPhone 14 with cluster culling, CPU vs GPU fps: apartment 661k 39.8 / 34.8, bicycle 1.0M 60 / 60, 2.0M 37.8 / 50.6, 6.1M 12.4 / 19.2; WebGPU (RTX 4090, Chrome 156): a GPU sort costs 0.06-0.13 ms, the worker's 2-44 ms (biker to 3.1M) |
-| `radixPasses`, `radixBlockSize` | tiled passes (a workgroup per tile of 2048 keys); on macOS Metal from 600,000 gaussians the per-block passes with blocks of 1024; `PerBlock` + block size force the per-block passes | M5 Max (2026-11-12, two rounds, tiled vs block 1024): 661k 499 vs 518, 786k 440 vs 477, 1M 849 vs 882, 2M 379 vs 416, 3.1M 244 vs 263, 6.1M 117 vs 126; tiled wins at 153k (1553 vs 1420) and 247k (868 vs 825). RTX 4090 6.1M: 349 -> 568 fps (D3D11), 328 -> 509 (Vulkan); Quest Pro VR skull 28.7 vs 22.6; Quest flat 25-55 % over block 1024 (biker 39.3-42.1 vs 30.3-31.8, horned lizard 9.5-9.7 vs 6.3) |
-| `viewPass`, `viewPassMinGaussians` | view pass from 2.5M gaussians on NVIDIA desktop outside VR; WebGPU: scenes without SH bands from 1.5M (cluster mode), SH scenes never; every scene elsewhere | RTX 4090: vertex stage 7-25 % faster below that; M5 Max: view pass wins at every size |
-| `target` | off-screen layer on phones and tablets (single-view cameras, built-in pipeline); direct elsewhere | M5 Max: direct 16-30 % faster on four of five scenes |
-| `indexedQuads` | on for Direct3D 11, Metal and browsers; off for Direct3D 12, Vulkan, OpenGL | browsers 3-8 % faster on four of six pairs, never more than 1 % slower |
-| `sortThreads` | cores - 1, at most 12; 1 in browsers | 6.1M sorted in 8-13 ms on desktop CPUs |
-| `readAhead` (component) | cores - 2, between 2 and 8; 1 in browsers | |
-| `slicedSortBudgetMs` | 3 ms per frame, only where there are no threads | |
-| `resortOnMove`, `webDirectUpload` | on everywhere | |
+| Setting | Default behavior and when to inspect it |
+| --- | --- |
+| `sortMode` | GPU radix on supported desktop Direct3D, Vulkan, Metal and WebGPU configurations with compute support. CPU counting sort on OpenGL, WebGL 2 and most mobile devices. On supported iOS Metal devices outside XR the GPU path becomes eligible at 1.5 million points. |
+| `radixPasses`, `radixBlockSize` | Tiled radix by default. Use PerBlock to compare block sizes with a controlled camera path. |
+| `viewPass`, `viewPassMinGaussians` | The graphics API, cluster mode and SH workload can affect eligibility. The thresholds below are starting values. Check `ViewPassActive` after rendering. |
+| `target` | Mobile prefers an offscreen layer where supported. Pipeline, stereo and active transparency surfaces can require direct drawing. |
+| `indexedQuads` | Enabled by default on Direct3D 11, Metal and browsers. |
+| `sortThreads` | One fewer than the logical core count, clamped to 1–12. One in a browser. |
+| `readAhead` | Two fewer than the logical core count, clamped to 2–8. One in a browser. Measure peak memory as well as frame time. |
+| `slicedSortBudgetMs` | 3 ms per frame for sliced sorting on targets without threads. |
+| `resortOnMove`, `webDirectUpload` | Enabled by default. |
 
-Default settings for an eight-core device
+[Rendering and profiling guide](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/RENDERING.md) · [Measured device results](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/BENCHMARKS.md)
+
+**Platform defaults for an eight-core device**
 
 | Platform | Sort | Radix passes | View pass from | Target | Indexed quads | Sort threads | Read-ahead |
 |---|---|---|---|---|---|---|---|
@@ -141,7 +142,7 @@ Default settings for an eight-core device
 | Windows, Vulkan, NVIDIA | GPU radix | tiled | 2,500,000 | direct | off | 7 | 6 |
 | Windows, Vulkan, other GPU | GPU radix | tiled | 0 | direct | off | 7 | 6 |
 | Windows PC VR, Direct3D 11, NVIDIA | GPU radix | tiled | 0 | direct | on | 7 | 6 |
-| macOS, Metal | GPU radix | tiled below 600,000, block 1024 above | 0 | direct | on | 7 | 6 |
+| macOS, Metal | GPU radix | tiled | 0 | direct | on | 7 | 6 |
 | Linux, Vulkan, NVIDIA | GPU radix | tiled | 2,500,000 | direct | off | 7 | 6 |
 | Linux, OpenGL core | CPU | tiled | n/a | direct | off | 7 | 6 |
 | iOS, Metal | CPU, GPU radix from 1,500,000 | tiled | 0 | off-screen | on | 7 | 6 |
@@ -227,7 +228,7 @@ the Quick Start sample. You can also bypass the importer by setting **Source**.
 `.glb`, `.gltf` and USD files keep their usual importer in the Project window; choose
 *Gaussian Splat Importer* in the importer drop-down of the file, or open them by path.
 
-A sequence manifest:
+A local sequence manifest resolves frames beside the JSON file. A normal URL download supplies only one file. For an embedded sequence provide all the frames through a storage adapter.
 
 ```json
 { "splatSequence": 1, "fps": 30, "pattern": "frame_{0:0000}.ply", "start": 1, "count": 120 }
@@ -235,10 +236,9 @@ A sequence manifest:
 
 ## Adding a format
 
-Use [plugin API 1](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/v1.0.0-pre.2/docs/PLUGINS.md) for an independently installed package. The Diagnostics group lists registered plugins and API versions.
+Start with the [reader tutorial](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/FORMAT-TUTORIAL.md). Use [plugin API 1](https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/PLUGINS.md) for an independently installed package. The Diagnostics group lists registered plugins and API versions.
 
-Implement `ISplatLoader` (probe + load into a `GaussianFrame` in the common convention) and call
-`SplatLoaderRegistry.Register`. Animated or streamed sources implement `IGaussianSource`.
+Implement `ISplatPlugin` and register with `SplatPlugins.Register` at Editor and player startup. Return an `IGaussianSource` from the loader. Existing `ISplatLoader` modules can continue using `SplatLoaderRegistry.Register`.
 `IGaussianDeformer` is the hook for modules that move gaussians between source and renderer.
 
 ## Colour

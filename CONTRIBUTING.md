@@ -13,3 +13,9 @@ project. Import Quick Start, check the prefab in the Scene view and in Play
 mode, then run a player build. Include the pipeline, device and result in
 your pull request. Keep existing Unity GUIDs stable and include a .meta for
 each new asset. Only submit work you can share under the project [license](LICENSE).
+
+## Test documentation examples
+
+Run `python3 tests/docs/tutorial.py` from the repository root with Python 3.9+ and .NET 8. The test generates a temporary reader from the [format tutorial](docs/FORMAT-TUTORIAL.md), loads its data, checks invalid inputs and exercises the [sequence](docs/SOURCES.md#play-a-sequence) and [in-memory](docs/PLUGINS.md#storage-and-network-access) examples. Keep the examples in sync with the tests.
+
+To check the Unity-specific controller, follow the [first project](docs/TUTORIAL.md) and [runtime controller](docs/RUNTIME.md) instructions in a clean project. Verify a stripped player with no reference from scene scripts to the extension assembly. Check the knot count, two distinct poses, final index, rewind, unload and the Beads heart.

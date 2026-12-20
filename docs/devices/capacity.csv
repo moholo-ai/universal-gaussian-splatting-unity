@@ -36,7 +36,7 @@ iPhone 14,UGS,WebXR polyfill VR,WebGL 2,633,585,per eye,30,dynamic,250000,next s
 Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,60,static,130000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
 Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,60,dynamic,15000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
 Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,30,static,300000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
-Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,30,dynamic,150000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
+Galaxy S20 FE,UGS,WebXR immersive VR,WebGL 2,809,755,per eye,30,dynamic,200000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
 Galaxy S26,UGS,WebXR immersive VR,WebGL 2,818,755,per eye,30,static,600000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
 Galaxy S26,UGS,WebXR immersive VR,WebGL 2,818,755,per eye,30,dynamic,200000,next step missed,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md
 Galaxy S24,UGS,WebXR immersive VR,WebGL 2,818,755,per eye,30,static,350000,test ceiling,https://github.com/moholo-ai/universal-gaussian-splatting-unity/blob/main/docs/WEBXR.md

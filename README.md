@@ -2,9 +2,11 @@
 
 **Free, open-source Gaussian splatting for Unity 6.** Drop a capture into a scene or play an animated sequence with your own camera. Load PLY, SPLAT, KSPLAT, SPZ, SOG, glTF and OpenUSD. The MIT-licensed package uses Unity APIs and ships without native libraries.
 
-[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting-v2.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [All counts (CSV)](docs/devices/capacity.csv) · [Renderer comparison](docs/COMPARISON.md) · [WebXR](#immersive-webxr) · [File playback](docs/FILES.md) · [Recordings](#on-device-recordings) · [Glass and world-space UI (development)](docs/TRANSPARENCY.md) · [Add a file format](docs/PLUGINS.md)
+**[Documentation](docs/README.md)** · [First project tutorial](docs/TUTORIAL.md) · [Supported formats](docs/SOURCES.md) · [C# API](docs/RUNTIME.md) · [Write a plugin](docs/FORMAT-TUTORIAL.md) · [Build for devices](docs/DEPLOYMENT.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-**1.0.0-pre.3** · [User guide](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.3) · [MIT License](LICENSE)
+[Watch the 16-second demo (MP4)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/unity-gaussian-splatting-v2.mp4) · [Device limits](#how-many-gaussians-fit-in-a-frame) · [All counts (CSV)](docs/devices/capacity.csv) · [Renderer comparison](docs/COMPARISON.md) · [WebXR](#immersive-webxr) · [Recordings](#on-device-recordings)
+
+**1.0.0-pre.3** · [Package reference](Unity/co.moholo.universalgaussiansplatting/Documentation~/index.md) · [Downloads](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/tag/v1.0.0-pre.3) · [MIT License](LICENSE)
 
 [![Moving camera and dancer in a sandstone canyon, rendered on iPhone 14 in Safari](docs/devices/iphone-14-safari-canyon.gif)](https://github.com/moholo-ai/universal-gaussian-splatting-unity/releases/download/v1.0.0-pre.3/iphone-14-safari-canyon.mp4)
 
@@ -25,6 +27,8 @@ https://github.com/moholo-ai/universal-gaussian-splatting-unity.git?path=/Unity/
 Without Git, download the **.tgz** from the release and choose **Install package from tarball**. Use one installation method per project.
 
 ## See your first splat
+
+[Follow the illustrated Unity tutorial](docs/TUTORIAL.md) to render the knot, animate a second scene and verify a standalone build.
 
 1. In Package Manager, select **Moholo Universal Splatting → Samples → Quick Start → Import**.
 2. Drag **Universal Gaussian Splatting (knot)** from the imported sample into an empty scene with a camera.
@@ -61,7 +65,7 @@ Without Git, download the **.tgz** from the release and choose **Install package
 | iPhone 14 · Safari + WebXR polyfill | 60 FPS | 633 × 585 | 75,000 | 60,000 |
 | iPhone 14 · Safari + WebXR polyfill | 30 FPS | 633 × 585 | 500,000 | 250,000 |
 | Galaxy S20 FE | 60 FPS | 809 × 755 | 130,000 | 15,000 |
-| Galaxy S20 FE | 30 FPS | 809 × 755 | 300,000 | 150,000† |
+| Galaxy S20 FE | 30 FPS | 809 × 755 | 300,000 | 200,000 |
 | Galaxy S26 | 30 FPS | 818 × 755 | 600,000 | 200,000 |
 | Galaxy S24 | 30 FPS | 818 × 755 | 350,000† | 150,000† |
 
@@ -120,6 +124,8 @@ Without Git, download the **.tgz** from the release and choose **Install package
 
 ## Bring your own data
 
+[Choose a data source](docs/SOURCES.md) · [Create a sequence](docs/SOURCES.md#play-a-sequence) · [Tune rendering](docs/RENDERING.md) · [Glass and world-space UI (development)](docs/TRANSPARENCY.md)
+
 | Source | How to open it |
 | --- | --- |
 | 3DGS or compressed PLY, SPLAT, KSPLAT, SPZ, SOG | Drop the file into Assets, select it and click **Add to Active Scene**. |
@@ -148,6 +154,8 @@ public sealed class OpenCapture : MonoBehaviour
 ```
 
 ## Add a plugin
+
+[Write a new format reader](docs/FORMAT-TUTORIAL.md) with a plain-text file, a working C# parser and a Unity screenshot to check your result.
 
 Install independent format plugins through Unity Package Manager. See the [plugin guide](docs/PLUGINS.md) for an animated example and a package generator.
 

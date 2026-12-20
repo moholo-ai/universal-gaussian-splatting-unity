@@ -11,7 +11,7 @@ Unity 6000.3.8f1 rendered the [same static and animated knot](BENCHMARKS.md) in 
 | [iPhone 14 · Safari + WebXR polyfill](devices/webxr-iphone-14-polyfill.csv) | 60 FPS | 633 × 585 | 75,000 | 60,000 | 90,000 / 75,000 |
 | [iPhone 14 · Safari + WebXR polyfill](devices/webxr-iphone-14-polyfill.csv) | 30 FPS | 633 × 585 | 500,000 | 250,000 | 600,000 / 300,000 |
 | [Galaxy S20 FE](devices/webxr-galaxy-s20-fe.csv) | 60 FPS | 809 × 755 | 130,000 | 15,000 | 150,000 / 20,000 |
-| [Galaxy S20 FE](devices/webxr-galaxy-s20-fe.csv) | 30 FPS | 809 × 755 | 300,000 | 150,000† | 350,000 / dynamic grid ended |
+| [Galaxy S20 FE](devices/webxr-galaxy-s20-fe-extended.csv) | 30 FPS | 809 × 755 | 300,000 | 200,000 | 350,000 / 225,000 |
 | [Galaxy S26](devices/webxr-galaxy-s26.csv) | 30 FPS | 818 × 755 | 600,000 | 200,000 | 700,000 / 225,000 |
 | [Galaxy S24](devices/webxr-galaxy-s24.csv) | 30 FPS | 818 × 755 | 350,000† | 150,000† | Both grid ceilings |
 
@@ -21,9 +21,7 @@ Unity 6000.3.8f1 rendered the [same static and animated knot](BENCHMARKS.md) in 
 
 The Galaxy S26 used Chrome 159, an Adreno 840 and a 1638 × 756 WebXR layer. Chrome reported emulated position with separate eye origins. Each confirmed window had two draw submissions per frame. At 60 FPS the [raw trials](devices/webxr-galaxy-s26.csv) did not produce three qualifying windows at any tested count.
 
-The Galaxy S20 FE ran Chrome 159 on an Adreno 650. A startup timer expired while waiting for permission. Timing began after the browser entered immersive VR and Unity reported two eye views. The browser reported emulated position and the two views had separate eye origins. Each confirmed window submitted two views per frame.
-
-**S20 FE repeat.** The first 30 FPS run confirmed 150,000 dynamic Gaussians at the top of its grid. A [second run with a higher ceiling](devices/webxr-galaxy-s20-fe-repeat.csv) missed at 200,000 and 150,000. It confirmed 130,000 in three windows ([pose A](devices/webxr-galaxy-s20-fe-repeat-dynamic-30-130000.png) and [pose B](devices/webxr-galaxy-s20-fe-repeat-dynamic-30-130000-b.png)). Two setup attempts with AR cameras selected for VR produced no measurements. The repeat used the corrected VR cameras.
+The Galaxy S20 FE ran Chrome 159 on an Adreno 650. In the [extended search](devices/webxr-galaxy-s20-fe-extended.csv), 200,000 animated Gaussians passed all three 30 FPS confirmations. All 553 application frames advanced the source, with 1,106 eye submissions. The 225,000 probe passed briefly and missed during confirmation. Earlier runs confirmed [150,000](devices/webxr-galaxy-s20-fe.csv) and [130,000](devices/webxr-galaxy-s20-fe-repeat.csv).
 
 At 1,000 Gaussians, the [S24 browser](devices/webxr-galaxy-s24.csv) exceeded the 25 ms limit on 15 of 181 static intervals and 15 of 180 dynamic intervals. Both exceeded the 2% allowance at 60 FPS. The [full-resolution Quest Pro trials](devices/webxr-quest-pro-full.csv) also missed their timing criteria.
 
@@ -38,7 +36,7 @@ The iPhone 14 ran Safari 18.3 on iOS 18.3.1 with the [WebXR sample polyfill](htt
 | iPhone 14 · polyfill · 60 FPS | [75,000](devices/webxr-iphone-14-polyfill-static-60-75000.png) | 60,000 · [A](devices/webxr-iphone-14-polyfill-dynamic-60-60000.png) / [B](devices/webxr-iphone-14-polyfill-dynamic-60-60000-b.png) |
 | iPhone 14 · polyfill · 30 FPS | [500,000](devices/webxr-iphone-14-polyfill-static-30-500000.png) | 250,000 · [A](devices/webxr-iphone-14-polyfill-dynamic-30-250000.png) / [B](devices/webxr-iphone-14-polyfill-dynamic-30-250000-b.png) |
 | Galaxy S20 FE · 60 FPS | [130,000](devices/webxr-galaxy-s20-fe-static-60-130000.png) | 15,000 · [A](devices/webxr-galaxy-s20-fe-dynamic-60-15000.png) / [B](devices/webxr-galaxy-s20-fe-dynamic-60-15000-b.png) |
-| Galaxy S20 FE · 30 FPS | [300,000](devices/webxr-galaxy-s20-fe-static-30-300000.png) | 150,000 · [A](devices/webxr-galaxy-s20-fe-dynamic-30-150000.png) / [B](devices/webxr-galaxy-s20-fe-dynamic-30-150000-b.png) |
+| Galaxy S20 FE · 30 FPS | [300,000](devices/webxr-galaxy-s20-fe-extended-static-30-300000.png) | 200,000 · [A](devices/webxr-galaxy-s20-fe-extended-dynamic-30-200000.png) / [B](devices/webxr-galaxy-s20-fe-extended-dynamic-30-200000-b.png) |
 | Galaxy S26 · 30 FPS | [600,000](devices/webxr-galaxy-s26-static-30-600000.png) | 200,000 · [A](devices/webxr-galaxy-s26-dynamic-30-200000.png) / [B](devices/webxr-galaxy-s26-dynamic-30-200000-b.png) |
 | Galaxy S24 | [350,000](devices/webxr-galaxy-s24-static-30-350000.png) | 150,000 · [A](devices/webxr-galaxy-s24-dynamic-30-150000.png) / [B](devices/webxr-galaxy-s24-dynamic-30-150000-b.png) |
 
